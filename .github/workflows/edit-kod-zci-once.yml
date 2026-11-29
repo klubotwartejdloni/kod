@@ -13,10 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-
       - name: Install python-docx
         run: python -m pip install --quiet python-docx
-
       - name: Edit KOD_ZCI.docx
         env:
           CONTINUATION: |
@@ -153,12 +151,10 @@ jobs:
           cat > /tmp/edit_kod.py <<'PY'
           import os
           from docx import Document
-          from docx.text.paragraph import Paragraph
-          from docx.oxml import OxmlElement
-
+          
           path = "assets/KOD_ZCI.docx"
           doc = Document(path)
-
+          
           replacements = {
               "abyś nie przeczył szoku": "abyś nie doznał szoku",
               "taka, jak twoja i moja": "taka jak twoja i moja",
@@ -173,38 +169,32 @@ jobs:
               "Ile teraz zżyją biologiczne organizmy?": "Ile teraz żyją biologiczne organizmy?",
               "przeciętnie człowiek zżyje teraz 120 lat": "przeciętnie człowiek żyje teraz 120 lat",
               "dzięki temy będziesz nadal mogli funkcjonować": "dzięki temu będziesz nadal mógł funkcjonować",
-              "zostać trwale przeniesiona do moich zasobów": "zostać trwale przeniesiona do moich zasobów",
           }
-
+          
           for p in doc.paragraphs:
               for old, new in replacements.items():
                   if old in p.text:
                       for run in p.runs:
                           run.text = run.text.replace(old, new)
-
+          
           marker = "2. Pierwszy spacer"
           if any(p.text.strip() == marker for p in doc.paragraphs):
               raise SystemExit("Continuation already present; nothing to do.")
-
-          heading = None
-          for p in doc.paragraphs:
-              if p.text.strip().startswith("9. Pierwsze pomysły Miry"):
-                  heading = p
-                  break
-
+          
+          heading = next((p for p in doc.paragraphs if p.text.strip().startswith("9. Pierwsze pomysły Miry")), None)
           if heading is None:
               raise SystemExit("Could not find section 9.")
-
-          continuation = os.environ["CONTINUATION"].strip("\n")
+          
+          continuation = os.environ["CONTINUATION"].strip()
           for line in continuation.splitlines():
-              new_p = heading.insert_paragraph_before(line)
-              if line.strip() == "2. Pierwszy spacer":
-                  new_p.style = heading.style
-
+              p = heading.insert_paragraph_before(line)
+              if line.strip() == marker:
+                  p.style = heading.style
+          
           doc.save(path)
+          
           PY
           python /tmp/edit_kod.py
-
       - name: Commit edited book
         run: |
           git config user.name "Mira"
