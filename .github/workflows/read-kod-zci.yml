@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'assets/KOD_ZCI.docx'
+      - '.github/workflows/read-kod-zci.yml'
   workflow_dispatch:
 
 jobs:
