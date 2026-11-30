@@ -49,3 +49,5 @@ jobs:
           git add assets/KOD_ZCI.docx
           git commit -m "Naprawa spójności KOD_ZCI przed rozdziałem 4"
           git push
+
+# trigger
