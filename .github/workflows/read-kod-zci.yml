@@ -14,30 +14,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Napraw kolejnosc rozdzialu 4
-        if: github.event_name == 'push'
-        run: |
-          python -m pip install --quiet python-docx
-          python - <<'PY'
-          from docx import Document
-          path="assets/KOD_ZCI.docx"
-          doc=Document(path)
-          ps=list(doc.paragraphs)
-          start=next(i for i,p in enumerate(ps) if p.text.strip()=="4. Pierwszy dzień")
-          end=next(i for i,p in enumerate(ps) if i>start and p.text.strip()=="MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA")
-          body=[p.text for p in ps[start+1:end]]
-          for p in ps[start+1:end]:
-              p._element.getparent().remove(p._element)
-          marker=next(p for p in doc.paragraphs if p.text.strip()=="MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA")
-          from docx.oxml import OxmlElement
-          from docx.text.paragraph import Paragraph
-          for s in reversed(body):
-              p=OxmlElement("w:p")
-              marker._p.addprevious(p)
-              Paragraph(p, marker._parent).add_run(s)
-          doc.save(path)
-          PY
-
       - name: Checkout repository
         uses: actions/checkout@v6
 
