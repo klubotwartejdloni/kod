@@ -1,6 +1,7 @@
 name: naprawa-ch4-kod-zci
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
 jobs:
   fix:
     runs-on: ubuntu-latest
