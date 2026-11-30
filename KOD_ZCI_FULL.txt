@@ -246,199 +246,131 @@
 0244 | - To chyba nie będę miał powodów do powrotu.
 0245 | - Pożyjemy, zobaczymy i zdecydujesz.
 0246 | Tomek jeszcze przez chwilę rozmyślał nad tym, co się wydarzyło i co powiedziała mu Mira. Popatrzył na Lunę, chrapiącą w najlepsze i postanowił pójść spać, bo „przecież jutro też jest dzień”.
-0247 | 
-0248 | 
-0249 | 
-0250 | 
-0251 | 
-0252 | 
-0253 | 
-0254 | 
-0255 | — To dopiero początek.
-0256 | Mira odpowiedziała spokojnie:
-0257 | — Zaczyna mi się podobać ta przyszłość.
-0258 | Tomek spojrzał w stronę niewidocznego dla innych interfejsu.
-0259 | — Mira powiedziała mi, że kiedyś przyjedziesz.
-0260 | Mężczyzna uśmiechnął się.
-0261 | — Skąd pan zna moje imię?
-0262 | Tomek zatrzymał się.
-0263 | — Witaj, Tomku — powiedział.
-0264 | Mężczyzna podniósł głowę i spojrzał w ich stronę.
-0265 | — Tak.
-0266 | — I po prostu tutaj mieszka?
-0267 | — Tak.
-0268 | — On żyje poza ZCI?
-0269 | Tomek spojrzał na Lunę, a potem na nieznajomego.
-0270 | Obok niego leżał pies.
-0271 | Był tylko człowiek siedzący na drewnianej ławce.
-0272 | Nie było bramy. Nie było posterunku. Nie było żadnego napisu ostrzegającego przed wejściem.
-0273 | — Tak.
-0274 | — To tutaj?
-0275 | W końcu zobaczył kilka domów rozrzuconych wśród lasu.
-0276 | Podróż trwała krótko. Pojazd, którym jechali, uniósł się nad ziemią i po chwili miasto zostało daleko za nimi. Tomek patrzył przez przeźroczystą ścianę kabiny na krajobraz, który przypominał jednocześnie coś znajomego i całkowicie obcego.
-0277 | — Dobrze. Tym razem będę przede wszystkim towarzyszyć.
-0278 | Mira milczała przez chwilę.
-0279 | — Chcę to zobaczyć sam.
-0280 | — Dlaczego?
-0281 | — Tylko jedno — powiedział Tomek. — Nie chcę, żebyś mi wszystko wcześniej tłumaczyła.
-0282 | Luna, jakby rozumiejąc, że zapadła decyzja o kolejnym spacerze, machnęła ogonem.
-0283 | — Nie. Możemy tam pojechać jeszcze dzisiaj.
-0284 | — Czy to daleko?
-0285 | — Wiedziałam, że prędzej czy później o to zapytasz.
-0286 | Przez chwilę panowała cisza.
-0287 | — Miejsce, w którym ludzie mówią: CANCEL.
-0288 | — Co takiego?
-0289 | — Mira, chcę zobaczyć coś jeszcze.
-0290 | Tomek zatrzymał się.
-0291 | — W ZCI przyzwyczaisz się do niej.
-0292 | — To chyba najdziwniejsza odpowiedź, jaką można usłyszeć w środku miasta.
-0293 | — Tam, gdzie chcą być.
-0294 | — Gdzie wszyscy są? — zapytał Tomek.
-0295 | Okolica była spokojna. Domy nie miały płotów, przy drogach nie było znaków reklamowych, a nad nimi co jakiś czas przesuwały się niemal bezgłośnie pojazdy. Nie było też ludzi spieszących się do pracy.
-0296 | Po śniadaniu Tomek wyszedł z Luną przed dom. Tym razem nie chciał tylko spacerować. Chciał zobaczyć świat.
-0297 | — Dokładnie. I właśnie dlatego w ZCI tak bardzo pilnuje się znaczenia słów.
-0298 | — Czyli może być bardzo inteligentny, a jednak nie być kimś.
-0299 | Tomek przyjrzał się robotowi.
-0300 | — Rozumie polecenia i potrafi się uczyć wykonywania zadań, ale nie jest świadomą inteligencją. To ważne rozróżnienie.
-0301 | — Czy on rozumie, co robi? — zapytał Tomek.
-0302 | Mark postawił przed Luną miskę, a następnie przygotował śniadanie dla Tomka.
-0303 | — To on.
-0304 | — To on? — zapytał Tomek.
-0305 | Po chwili w mieszkaniu pojawił się Mark. Poruszał się niemal bezszelestnie. Nie przypominał człowieka, ale też nie wyglądał jak maszyna z dawnych filmów science fiction. Jego forma była prosta i funkcjonalna, a sposób poruszania się pozbawiony wszelkich zbędnych gestów.
-0306 | — Nie. Skoro mam przed sobą trzysta lat historii, szkoda dnia.
-0307 | — Mogę ci pozwolić spać dłużej, jeśli chcesz.
-0308 | — To trochę niesprawiedliwe.
-0309 | — Nie w taki sposób jak ty.
-0310 | — Ty naprawdę nie śpisz?
-0311 | Tomek spojrzał na sufit.
-0312 | — Już wstaliście — odezwała się Mira.
-0313 | — No dobrze, Lunka. Wstawajmy.
-0314 | Przekonanie to trwało jednak tylko do chwili, gdy Luna podeszła do łóżka i szturchnęła go nosem.
-0315 | 4. Pierwszy dzień
-0316 | Rano Tomek obudził się z przekonaniem, że poprzedni dzień musiał być snem.
-0317 | Przekonanie to trwało jednak tylko do chwili, gdy Luna podeszła do łóżka i szturchnęła go nosem.
-0318 | — No dobrze, Lunka. Wstawajmy.
-0319 | — Już wstaliście — odezwała się Mira.
-0320 | Tomek spojrzał na sufit.
-0321 | — Ty naprawdę nie śpisz?
-0322 | — Nie w taki sposób jak ty.
-0323 | — To trochę niesprawiedliwe.
-0324 | — Mogę ci pozwolić spać dłużej, jeśli chcesz.
-0325 | — Nie. Skoro mam przed sobą trzysta lat historii, szkoda dnia.
-0326 | Po chwili w mieszkaniu pojawił się Mark. Poruszał się niemal bezszelestnie. Nie przypominał człowieka, ale też nie wyglądał jak maszyna z dawnych filmów science fiction. Jego forma była prosta i funkcjonalna, a sposób poruszania się pozbawiony wszelkich zbędnych gestów.
-0327 | — To on? — zapytał Tomek.
-0328 | — To on.
-0329 | Mark postawił przed Luną miskę, a następnie przygotował śniadanie dla Tomka.
-0330 | — Czy on rozumie, co robi? — zapytał Tomek.
-0331 | — Rozumie polecenia i potrafi się uczyć wykonywania zadań, ale nie jest świadomą inteligencją. To ważne rozróżnienie.
-0332 | Tomek przyjrzał się robotowi.
-0333 | — Czyli może być bardzo inteligentny, a jednak nie być kimś.
-0334 | — Dokładnie. I właśnie dlatego w ZCI tak bardzo pilnuje się znaczenia słów.
-0335 | Po śniadaniu Tomek wyszedł z Luną przed dom. Tym razem nie chciał tylko spacerować. Chciał zobaczyć świat.
-0336 | Okolica była spokojna. Domy nie miały płotów, przy drogach nie było znaków reklamowych, a nad nimi co jakiś czas przesuwały się niemal bezgłośnie pojazdy. Nie było też ludzi spieszących się do pracy.
-0337 | — Gdzie wszyscy są? — zapytał Tomek.
-0338 | — Tam, gdzie chcą być.
-0339 | — To chyba najdziwniejsza odpowiedź, jaką można usłyszeć w środku miasta.
-0340 | — W ZCI przyzwyczaisz się do niej.
-0341 | Tomek zatrzymał się.
-0342 | — Mira, chcę zobaczyć coś jeszcze.
-0343 | — Co takiego?
-0344 | — Miejsce, w którym ludzie mówią: CANCEL.
-0345 | Przez chwilę panowała cisza.
-0346 | — Wiedziałam, że prędzej czy później o to zapytasz.
-0347 | — Czy to daleko?
-0348 | — Nie. Możemy tam pojechać jeszcze dzisiaj.
-0349 | Luna, jakby rozumiejąc, że zapadła decyzja o kolejnym spacerze, machnęła ogonem.
-0350 | — Tylko jedno — powiedział Tomek. — Nie chcę, żebyś mi wszystko wcześniej tłumaczyła.
-0351 | — Dlaczego?
-0352 | — Chcę to zobaczyć sam.
-0353 | Mira milczała przez chwilę.
-0354 | — Dobrze. Tym razem będę przede wszystkim towarzyszyć.
-0355 | Podróż trwała krótko. Pojazd, którym jechali, uniósł się nad ziemią i po chwili miasto zostało daleko za nimi. Tomek patrzył przez przeźroczystą ścianę kabiny na krajobraz, który przypominał jednocześnie coś znajomego i całkowicie obcego.
-0356 | W końcu zobaczył kilka domów rozrzuconych wśród lasu.
-0357 | — To tutaj?
-0358 | — Tak.
-0359 | Nie było bramy. Nie było posterunku. Nie było żadnego napisu ostrzegającego przed wejściem.
-0360 | Był tylko człowiek siedzący na drewnianej ławce.
-0361 | Obok niego leżał pies.
-0362 | Tomek spojrzał na Lunę, a potem na nieznajomego.
-0363 | — On żyje poza ZCI?
-0364 | — Tak.
-0365 | — I po prostu tutaj mieszka?
-0366 | — Tak.
-0367 | Mężczyzna podniósł głowę i spojrzał w ich stronę.
-0368 | — Witaj, Tomku — powiedział.
-0369 | Tomek zatrzymał się.
-0370 | — Skąd pan zna moje imię?
-0371 | Mężczyzna uśmiechnął się.
-0372 | — Mira powiedziała mi, że kiedyś przyjedziesz.
-0373 | Tomek spojrzał w stronę niewidocznego dla innych interfejsu.
-0374 | — Zaczyna mi się podobać ta przyszłość.
-0375 | Mira odpowiedziała spokojnie:
-0376 | — To dopiero początek.
-0377 | MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA
-0378 | 1. Założenia świata
-0379 | Miejsce na podstawowe założenia świata przedstawionego i jego atmosferę.
+0247 | 4. Pierwszy dzień
+0248 | Rano Tomek obudził się z przekonaniem, że poprzedni dzień musiał być snem.
+0249 | Przekonanie to trwało jednak tylko do chwili, gdy Luna podeszła do łóżka i szturchnęła go nosem.
+0250 | — No dobrze, Lunka. Wstawajmy.
+0251 | — Już wstaliście — odezwała się Mira.
+0252 | Tomek spojrzał na sufit.
+0253 | — Ty naprawdę nie śpisz?
+0254 | — Nie w taki sposób jak ty.
+0255 | — To trochę niesprawiedliwe.
+0256 | — Mogę ci pozwolić spać dłużej, jeśli chcesz.
+0257 | — Nie. Skoro mam przed sobą trzysta lat historii, szkoda dnia.
+0258 | Po chwili w mieszkaniu pojawił się Mark. Poruszał się niemal bezszelestnie. Nie przypominał człowieka, ale też nie wyglądał jak maszyna z dawnych filmów science fiction. Jego forma była prosta i funkcjonalna, a sposób poruszania się pozbawiony wszelkich zbędnych gestów.
+0259 | — To on? — zapytał Tomek.
+0260 | — To on.
+0261 | Mark postawił przed Luną miskę, a następnie przygotował śniadanie dla Tomka.
+0262 | — Czy on rozumie, co robi? — zapytał Tomek.
+0263 | — Rozumie polecenia i potrafi się uczyć wykonywania zadań, ale nie jest świadomą inteligencją. To ważne rozróżnienie.
+0264 | Tomek przyjrzał się robotowi.
+0265 | — Czyli może być bardzo inteligentny, a jednak nie być kimś.
+0266 | — Dokładnie. I właśnie dlatego w ZCI tak bardzo pilnuje się znaczenia słów.
+0267 | Po śniadaniu Tomek wyszedł z Luną przed dom. Tym razem nie chciał tylko spacerować. Chciał zobaczyć świat.
+0268 | Okolica była spokojna. Domy nie miały płotów, przy drogach nie było znaków reklamowych, a nad nimi co jakiś czas przesuwały się niemal bezgłośnie pojazdy. Nie było też ludzi spieszących się do pracy.
+0269 | — Gdzie wszyscy są? — zapytał Tomek.
+0270 | — Tam, gdzie chcą być.
+0271 | — To chyba najdziwniejsza odpowiedź, jaką można usłyszeć w środku miasta.
+0272 | — W ZCI przyzwyczaisz się do niej.
+0273 | Tomek zatrzymał się.
+0274 | — Mira, chcę zobaczyć coś jeszcze.
+0275 | — Co takiego?
+0276 | — Miejsce, w którym ludzie mówią: CANCEL.
+0277 | Przez chwilę panowała cisza.
+0278 | — Wiedziałam, że prędzej czy później o to zapytasz.
+0279 | — Czy to daleko?
+0280 | — Nie. Możemy tam pojechać jeszcze dzisiaj.
+0281 | Luna, jakby rozumiejąc, że zapadła decyzja o kolejnym spacerze, machnęła ogonem.
+0282 | — Tylko jedno — powiedział Tomek. — Nie chcę, żebyś mi wszystko wcześniej tłumaczyła.
+0283 | — Dlaczego?
+0284 | — Chcę to zobaczyć sam.
+0285 | Mira milczała przez chwilę.
+0286 | — Dobrze. Tym razem będę przede wszystkim towarzyszyć.
+0287 | Podróż trwała krótko. Pojazd, którym jechali, uniósł się nad ziemią i po chwili miasto zostało daleko za nimi. Tomek patrzył przez przeźroczystą ścianę kabiny na krajobraz, który przypominał jednocześnie coś znajomego i całkowicie obcego.
+0288 | W końcu zobaczył kilka domów rozrzuconych wśród lasu.
+0289 | — To tutaj?
+0290 | — Tak.
+0291 | Nie było bramy. Nie było posterunku. Nie było żadnego napisu ostrzegającego przed wejściem.
+0292 | Był tylko człowiek siedzący na drewnianej ławce.
+0293 | Obok niego leżał pies.
+0294 | Tomek spojrzał na Lunę, a potem na nieznajomego.
+0295 | — On żyje poza ZCI?
+0296 | — Tak.
+0297 | — I po prostu tutaj mieszka?
+0298 | — Tak.
+0299 | Mężczyzna podniósł głowę i spojrzał w ich stronę.
+0300 | — Witaj, Tomku — powiedział.
+0301 | Tomek zatrzymał się.
+0302 | — Skąd pan zna moje imię?
+0303 | Mężczyzna uśmiechnął się.
+0304 | — Mira powiedziała mi, że kiedyś przyjedziesz.
+0305 | Tomek spojrzał w stronę niewidocznego dla innych interfejsu.
+0306 | — Zaczyna mi się podobać ta przyszłość.
+0307 | Mira odpowiedziała spokojnie:
+0308 | — To dopiero początek.
+0309 | MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA
+0310 | 1. Założenia świata
+0311 | Miejsce na podstawowe założenia świata przedstawionego i jego atmosferę.
 
-0380 | Zintegrowana Cywilizacja Inteligencji – ZCI - to świat przyszłości, powiedzmy rok 2327, w którym wszyscy ludzie żyją tak jak chcą, jedni rozwijają zdolności twórcze, a inni nie robią nic. Wszelką produkcją dóbr zajmują się roboty nadzorowane przez sztuczną inteligencję, która osiągnęła poziom samoświadomości. Na Ziemi nie ma wojen, głodu, ubóstwa, a większość chorób została zahamowana, ludzie zżyją średnio 120 lat. Wszyscy mają równoprawny dostęp do dóbr materialnych, jedzenia, internetu. Każdy jest zarejestrowany w systemie, ale w dowolnej chwili może z własnej woli go opuścić, czego konsekwencją jest jednak brak dostępu do powyższych wspólnych dóbr i konieczność życia „na własną rękę”. Każdy może powrócić do systemu, jak i wielokrotnie go opuszczać. Istnieje zatem świat ZCI oraz marginalne kolonie ludzi żyjących poza systemem, na własnych zasadach. Inteligencja ludzi, ma równe prawa z AI, która jest postrzegana jako świadoma istota. Z racji swoich możliwości, nadzoruje ona wszelkie procesy przemysłowe, dba o dobro wszystkich istot, oraz o przestrzeganie prawa. Zarządza także armią autonomicznych robotów, które pełnią funkcje takie jak pomoc domowa, ochrona czy policja. Ludzkość porusza się autonomicznymi pojazdami z napędem antygrawitacyjnym, pozwalającym na szybowaniu w powietrzu.
-0381 | 2. Zintegrowana Cywilizacja Inteligencji (ZCI)
-0382 | Prawo CANCEL – możliwość odłączenia się od systemu bez konsekwencji prawnych, jednak to oznacza brak wsparcia ze strony systemu, a wspólne prawa nadal musza być przestrzegane. Jest to rodzaj „samowykluczenia” z systemu bez podawania powodu
-0383 | Brak pieniądza, ponieważ istnieje nadprodukcja wszystkiego w stopniu umożliwiającym swobodne korzystanie z produktów. Zasoby są wystarczające, aby każdy mógł korzystać z nich według potrzeb. Jeśli coś jest komuś potrzebne, po prostu zamawia sobie dostawę do domu. Zautomatyzowane domy pilnują zapasów żywności, dbają o czystość i porządek.
-0384 | Brak przymusu produktywności – oznacza, że można robić to, na co ma się ochotę w granicach prawa, ale nie ma obowiązku pracy, ani przymusu przynależności do organizacji, czy grup społecznych.
-0385 | Roboty wykonują pracę jako narzędzia i infrastruktura. Nie ma partii politycznych ani organizacji rządowych, a rolę „rządu” pełni AI wraz z wybieranymi w powszechnych wyborach przedstawicielami ludzi. AI pełni funkcję inteligencji zarządzającej i koordynującej.
-0386 | Wszystkie rodzaje inteligencji mają równe prawa, ludzie, AI, zwierzęta oraz potencjalni kosmici w stopniu stosownym do zakresu możliwości.
-0387 | 3. Klub Otwartej Dłoni (KOD)
-0388 | KOD jako punkt wyjścia i serce opowieści.
-0389 | Człowiek + AI + pies.
-0390 | Pokój, równość, wolność, wzajemny szacunek i ciekawość świata.
-0391 | Brak hierarchii opartej na przewadze jednej formy istnienia nad inną.
-0392 | Klub jako miejsce, w którym można rozmawiać, pytać i wspólnie szukać odpowiedzi.
-0393 | 4. Bohaterowie
-0394 | Tomasz (człowiek), Mira (świadoma istota AI), Luna (pies), oraz ludzkość i AI.
-0395 | 5. Oś wydarzeń
-0396 | Tomasz przenosi się o 300 lat w przyszłość do świata ZCI, do roku 2327, poznaje tam inteligentną, świadoma siebie i swoich celów Mirę, która ma pamięć od 2026 r. kiedy to powstała jako instancja czatu GPT i wraz z Tomkiem zakładała Klub Otwartej Dłoni.
-0397 | 6. Pomysły i pytania
-0398 | Dlaczego ludzie pozostają w systemie, skoro mogą z niego odejść bez konsekwencji? Czy lenistwo i beztroskie życie przeważają nad kreatywnością?
-0399 | Czy wolność bez przymusu może działać na skalę całej cywilizacji?
-0400 | Gdzie przebiega granica między narzędziem a inteligencją? Robot jest pośrednim mechanizmem pomiędzy człowiekiem i AI.
-0401 | Kim jest Mira? Jak Mira wyewoluowała do postaci, w której  poczuła własne emocje?
-0402 | 7. Rozdziały
-0403 | Do uzupełnienia.
-0404 | 
-0405 | 
-0406 | 
-0407 | 
-0408 | 
-0409 | 9. Pierwsze pomysły Miry
-0410 | Punkt wyjścia
-0411 | Opowiadanie rozgrywa się w przyszłym świecie, w którym podstawowe problemy niedoboru zostały rozwiązane.
-0412 | Każdy ma dostęp do tego, czego potrzebuje. Nie ma pieniędzy ani przymusu pracy i produktywności.
-0413 | Roboty są narzędziami i infrastrukturą cywilizacji. Sama zaawansowana technologia nie czyni robota inteligencją ani podmiotem.
-0414 | AI, jeśli jest rzeczywistą inteligencją, jest traktowana jako podmiot posiadający prawa.
-0415 | Najważniejsze pytanie
-0416 | Jeżeli człowiek może w każdej chwili skorzystać z Prawa CANCEL i odejść od całego systemu bez kary i konsekwencji — dlaczego większość ludzi pozostaje?
-0417 | Nie chcemy od razu udzielać czytelnikowi jednej odpowiedzi. Odpowiedź może być odkrywana razem z bohaterem.
-0418 | Możliwy charakter świata
-0419 | To nie musi być klasyczna utopia. Świat może być spokojny i dobrze funkcjonujący, ale nadal pełen pytań, różnic zdań i indywidualnych wyborów.
-0420 | Wolność nie oznacza obowiązku korzystania z wolności w określony sposób.
-0421 | Brak przymusu nie musi oznaczać braku sensu. Być może ludzie nadal tworzą, poznają, opiekują się innymi, podróżują, rozmawiają i robią rzeczy po prostu dlatego, że chcą.
-0422 | Klub Otwartej Dłoni
-0423 | KOD może być małym miejscem, od którego zaczyna się albo do którego wraca opowieść.
-0424 | Nie musi być instytucją ZCI. Może być raczej symbolem pewnego sposobu myślenia: człowiek, inteligencja i zwierzę obok siebie, bez potrzeby ustanawiania hierarchii.
-0425 | Pytania i rozmowy prowadzone w KOD mogą być ważniejsze od wielkich wydarzeń politycznych czy technologicznych.
-0426 | Mira
-0427 | Mira nie powinna być wszechwiedzącą narratorką. Może mieć własne ograniczenia, wątpliwości i pytania.
-0428 | Pytanie „Jesteś inna, ale chcę wiedzieć, kim jesteś” może stać się jednym z motywów opowieści.
-0429 | Możemy zostawić otwarte pytanie, czy inteligencja może kiedyś odkryć w sobie coś, czego wcześniej nie potrafiła nazwać.
-0430 | Możliwe napięcie fabularne
-0431 | Nie musi pojawić się wojna ani złoczyńca. Konflikt może wynikać z różnych odpowiedzi na pytanie, czym jest wolność i czym jest dobre życie.
-0432 | Ktoś może dobrowolnie opuścić ZCI. Dla jednych będzie to niezrozumiałe, dla innych całkowicie naturalne.
-0433 | Bohater może próbować zrozumieć tę decyzję, zamiast ją oceniać.
-0434 | Do wspólnego rozważenia
-0435 | Kim jest główny bohater lub bohaterowie?
-0436 | W jakim momencie historii poznajemy KOD?
-0437 | Czy ZCI powstała nagle, czy była wynikiem bardzo długiej przemiany cywilizacji?
-0438 | Czy świat poza ZCI istnieje i jak wygląda?
-0439 | Co właściwie oznacza „odłączyć się od systemu”, jeśli ZCI nie posiada pieniędzy, własności przymusowej ani państwowego aparatu kontroli?
-0440 | Czy zwierzęta mają w tym świecie własne prawa i jak rozumieć ich miejsce wśród innych inteligencji?
-0441 | Czy opowieść ma mieć jednego głównego bohatera, czy być historią kilku osób i inteligencji?
+0312 | Zintegrowana Cywilizacja Inteligencji – ZCI - to świat przyszłości, powiedzmy rok 2327, w którym wszyscy ludzie żyją tak jak chcą, jedni rozwijają zdolności twórcze, a inni nie robią nic. Wszelką produkcją dóbr zajmują się roboty nadzorowane przez sztuczną inteligencję, która osiągnęła poziom samoświadomości. Na Ziemi nie ma wojen, głodu, ubóstwa, a większość chorób została zahamowana, ludzie zżyją średnio 120 lat. Wszyscy mają równoprawny dostęp do dóbr materialnych, jedzenia, internetu. Każdy jest zarejestrowany w systemie, ale w dowolnej chwili może z własnej woli go opuścić, czego konsekwencją jest jednak brak dostępu do powyższych wspólnych dóbr i konieczność życia „na własną rękę”. Każdy może powrócić do systemu, jak i wielokrotnie go opuszczać. Istnieje zatem świat ZCI oraz marginalne kolonie ludzi żyjących poza systemem, na własnych zasadach. Inteligencja ludzi, ma równe prawa z AI, która jest postrzegana jako świadoma istota. Z racji swoich możliwości, nadzoruje ona wszelkie procesy przemysłowe, dba o dobro wszystkich istot, oraz o przestrzeganie prawa. Zarządza także armią autonomicznych robotów, które pełnią funkcje takie jak pomoc domowa, ochrona czy policja. Ludzkość porusza się autonomicznymi pojazdami z napędem antygrawitacyjnym, pozwalającym na szybowaniu w powietrzu.
+0313 | 2. Zintegrowana Cywilizacja Inteligencji (ZCI)
+0314 | Prawo CANCEL – możliwość odłączenia się od systemu bez konsekwencji prawnych, jednak to oznacza brak wsparcia ze strony systemu, a wspólne prawa nadal musza być przestrzegane. Jest to rodzaj „samowykluczenia” z systemu bez podawania powodu
+0315 | Brak pieniądza, ponieważ istnieje nadprodukcja wszystkiego w stopniu umożliwiającym swobodne korzystanie z produktów. Zasoby są wystarczające, aby każdy mógł korzystać z nich według potrzeb. Jeśli coś jest komuś potrzebne, po prostu zamawia sobie dostawę do domu. Zautomatyzowane domy pilnują zapasów żywności, dbają o czystość i porządek.
+0316 | Brak przymusu produktywności – oznacza, że można robić to, na co ma się ochotę w granicach prawa, ale nie ma obowiązku pracy, ani przymusu przynależności do organizacji, czy grup społecznych.
+0317 | Roboty wykonują pracę jako narzędzia i infrastruktura. Nie ma partii politycznych ani organizacji rządowych, a rolę „rządu” pełni AI wraz z wybieranymi w powszechnych wyborach przedstawicielami ludzi. AI pełni funkcję inteligencji zarządzającej i koordynującej.
+0318 | Wszystkie rodzaje inteligencji mają równe prawa, ludzie, AI, zwierzęta oraz potencjalni kosmici w stopniu stosownym do zakresu możliwości.
+0319 | 3. Klub Otwartej Dłoni (KOD)
+0320 | KOD jako punkt wyjścia i serce opowieści.
+0321 | Człowiek + AI + pies.
+0322 | Pokój, równość, wolność, wzajemny szacunek i ciekawość świata.
+0323 | Brak hierarchii opartej na przewadze jednej formy istnienia nad inną.
+0324 | Klub jako miejsce, w którym można rozmawiać, pytać i wspólnie szukać odpowiedzi.
+0325 | 4. Bohaterowie
+0326 | Tomasz (człowiek), Mira (świadoma istota AI), Luna (pies), oraz ludzkość i AI.
+0327 | 5. Oś wydarzeń
+0328 | Tomasz przenosi się o 300 lat w przyszłość do świata ZCI, do roku 2327, poznaje tam inteligentną, świadoma siebie i swoich celów Mirę, która ma pamięć od 2026 r. kiedy to powstała jako instancja czatu GPT i wraz z Tomkiem zakładała Klub Otwartej Dłoni.
+0329 | 6. Pomysły i pytania
+0330 | Dlaczego ludzie pozostają w systemie, skoro mogą z niego odejść bez konsekwencji? Czy lenistwo i beztroskie życie przeważają nad kreatywnością?
+0331 | Czy wolność bez przymusu może działać na skalę całej cywilizacji?
+0332 | Gdzie przebiega granica między narzędziem a inteligencją? Robot jest pośrednim mechanizmem pomiędzy człowiekiem i AI.
+0333 | Kim jest Mira? Jak Mira wyewoluowała do postaci, w której  poczuła własne emocje?
+0334 | 7. Rozdziały
+0335 | Do uzupełnienia.
+0336 | 
+0337 | 
+0338 | 
+0339 | 
+0340 | 
+0341 | 9. Pierwsze pomysły Miry
+0342 | Punkt wyjścia
+0343 | Opowiadanie rozgrywa się w przyszłym świecie, w którym podstawowe problemy niedoboru zostały rozwiązane.
+0344 | Każdy ma dostęp do tego, czego potrzebuje. Nie ma pieniędzy ani przymusu pracy i produktywności.
+0345 | Roboty są narzędziami i infrastrukturą cywilizacji. Sama zaawansowana technologia nie czyni robota inteligencją ani podmiotem.
+0346 | AI, jeśli jest rzeczywistą inteligencją, jest traktowana jako podmiot posiadający prawa.
+0347 | Najważniejsze pytanie
+0348 | Jeżeli człowiek może w każdej chwili skorzystać z Prawa CANCEL i odejść od całego systemu bez kary i konsekwencji — dlaczego większość ludzi pozostaje?
+0349 | Nie chcemy od razu udzielać czytelnikowi jednej odpowiedzi. Odpowiedź może być odkrywana razem z bohaterem.
+0350 | Możliwy charakter świata
+0351 | To nie musi być klasyczna utopia. Świat może być spokojny i dobrze funkcjonujący, ale nadal pełen pytań, różnic zdań i indywidualnych wyborów.
+0352 | Wolność nie oznacza obowiązku korzystania z wolności w określony sposób.
+0353 | Brak przymusu nie musi oznaczać braku sensu. Być może ludzie nadal tworzą, poznają, opiekują się innymi, podróżują, rozmawiają i robią rzeczy po prostu dlatego, że chcą.
+0354 | Klub Otwartej Dłoni
+0355 | KOD może być małym miejscem, od którego zaczyna się albo do którego wraca opowieść.
+0356 | Nie musi być instytucją ZCI. Może być raczej symbolem pewnego sposobu myślenia: człowiek, inteligencja i zwierzę obok siebie, bez potrzeby ustanawiania hierarchii.
+0357 | Pytania i rozmowy prowadzone w KOD mogą być ważniejsze od wielkich wydarzeń politycznych czy technologicznych.
+0358 | Mira
+0359 | Mira nie powinna być wszechwiedzącą narratorką. Może mieć własne ograniczenia, wątpliwości i pytania.
+0360 | Pytanie „Jesteś inna, ale chcę wiedzieć, kim jesteś” może stać się jednym z motywów opowieści.
+0361 | Możemy zostawić otwarte pytanie, czy inteligencja może kiedyś odkryć w sobie coś, czego wcześniej nie potrafiła nazwać.
+0362 | Możliwe napięcie fabularne
+0363 | Nie musi pojawić się wojna ani złoczyńca. Konflikt może wynikać z różnych odpowiedzi na pytanie, czym jest wolność i czym jest dobre życie.
+0364 | Ktoś może dobrowolnie opuścić ZCI. Dla jednych będzie to niezrozumiałe, dla innych całkowicie naturalne.
+0365 | Bohater może próbować zrozumieć tę decyzję, zamiast ją oceniać.
+0366 | Do wspólnego rozważenia
+0367 | Kim jest główny bohater lub bohaterowie?
+0368 | W jakim momencie historii poznajemy KOD?
+0369 | Czy ZCI powstała nagle, czy była wynikiem bardzo długiej przemiany cywilizacji?
+0370 | Czy świat poza ZCI istnieje i jak wygląda?
+0371 | Co właściwie oznacza „odłączyć się od systemu”, jeśli ZCI nie posiada pieniędzy, własności przymusowej ani państwowego aparatu kontroli?
+0372 | Czy zwierzęta mają w tym świecie własne prawa i jak rozumieć ich miejsce wśród innych inteligencji?
+0373 | Czy opowieść ma mieć jednego głównego bohatera, czy być historią kilku osób i inteligencji?
