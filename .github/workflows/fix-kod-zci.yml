@@ -1,0 +1,48 @@
+name: Fix KOD_ZCI duplicate chapter block
+on:
+  push:
+    paths:
+      - ".kod-zci-fix-trigger"
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix document
+        run: |
+          python -m pip install python-docx
+          python - <<'PY'
+          from docx import Document
+          p="assets/KOD_ZCI.docx"
+          d=Document(p)
+          ps=d.paragraphs
+          heading=next(i for i,x in enumerate(ps) if x.text.strip()=="4. Pierwszy dzień")
+          start=next(i for i,x in enumerate(ps[:heading]) if x.text.strip()=="Rano Tomek obudził się z przekonaniem, że poprzedni dzień musiał być snem.")
+          for x in list(d.paragraphs[start:heading]):
+              el=x._element
+              el.getparent().remove(el)
+          d.save(p)
+          PY
+      - name: Verify
+        run: |
+          python - <<'PY'
+          from docx import Document
+          import re
+          d=Document("assets/KOD_ZCI.docx")
+          t=[p.text.strip() for p in d.paragraphs]
+          h=[i for i,x in enumerate(t) if x in ["1. Przebudzenie","2. Pierwszy spacer","3. Rozmowa przy kominku","4. Pierwszy dzień"]]
+          assert h==[4,92,175,315], h
+          assert t[316].startswith("Rano Tomek obudził się")
+          assert "MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA" in t
+          print("OK: rozdziały 1-4 spójne, brak zdublowanego bloku przed rozdziałem 4")
+          PY
+      - name: Commit and clean up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .kod-zci-fix-trigger .github/workflows/fix-kod-zci.yml
+          git add assets/KOD_ZCI.docx .kod-zci-fix-trigger .github/workflows/fix-kod-zci.yml
+          git commit -m "Uporządkowanie rozdziału 4 KOD_ZCI"
+          git push
