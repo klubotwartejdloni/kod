@@ -1,0 +1,87 @@
+name: Reorganize KOD_ZCI once
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reorganize-kod-zci.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  reorganize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reorganize DOCX
+        run: |
+          python -m pip install --quiet python-docx
+          python - <<'PY'
+          from docx import Document
+          from docx.oxml.text.paragraph import CT_P
+
+          path = "assets/KOD_ZCI.docx"
+          doc = Document(path)
+          body = doc.element.body
+          elems = [e for e in body.iterchildren() if e.tag != body.sectPr.tag]
+
+          def ptext(e):
+              return "".join(e.itertext()).strip() if e.tag == CT_P.tag else ""
+
+          def find_exact(text):
+              for i,e in enumerate(elems):
+                  if ptext(e) == text:
+                      return i
+              raise RuntimeError("Nie znaleziono: " + text)
+
+          i1 = find_exact("1. Założenia świata")
+          i8 = find_exact("8. Tekst opowiadania")
+          i9 = find_exact("9. Pierwsze pomysły Miry")
+
+          title = elems[:i1]
+          plan_before = elems[i1:i8]
+          story = elems[i8:i9]
+          plan_after = elems[i9:]
+
+          for e in story:
+              if ptext(e) == "8. Tekst opowiadania":
+                  for node in e.iter():
+                      if node.tag.endswith("}t") and node.text:
+                          node.text = node.text.replace("8. Tekst opowiadania", "TEKST OPOWIADANIA")
+                  break
+
+          sep = doc.add_paragraph("MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA")
+          try:
+              sep.style = doc.styles["Heading 1"]
+          except Exception:
+              pass
+          sep_el = sep._p
+          body.remove(sep_el)
+
+          sectPr = body.sectPr
+          for e in list(body):
+              if e is not sectPr:
+                  body.remove(e)
+
+          for e in title:
+              body.append(e)
+          for e in story:
+              body.append(e)
+          body.append(sep_el)
+          for e in plan_before:
+              body.append(e)
+          for e in plan_after:
+              body.append(e)
+          body.append(sectPr)
+
+          doc.save(path)
+          PY
+      - name: Commit result and remove temporary workflow
+        run: |
+          git config user.name "klubotwartejdloni"
+          git config user.email "tomekmatrix67@gmail.com"
+          rm -f .github/workflows/reorganize-kod-zci.yml
+          git add assets/KOD_ZCI.docx .github/workflows/reorganize-kod-zci.yml
+          git commit -m "Move KOD_ZCI story to the beginning"
+          git push
