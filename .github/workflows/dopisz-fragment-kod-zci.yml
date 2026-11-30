@@ -5,6 +5,9 @@ on:
     paths:
       - 'tools/dopisz_fragment_kod_zci.py'
 
+permissions:
+  contents: write
+
 jobs:
   edit:
     runs-on: ubuntu-latest
