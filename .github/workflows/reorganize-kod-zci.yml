@@ -29,6 +29,13 @@ jobs:
           def ptext(e):
               return "".join(e.itertext()).strip() if e.tag == CT_P.tag else ""
 
+          print("=== PARAGRAPHS ===")
+          for j,e in enumerate(elems):
+              t=ptext(e)
+              if t:
+                  print(j, repr(t))
+          print("=== END ===")
+
           def find_exact(text):
               for i,e in enumerate(elems):
                   if ptext(e) == text:
