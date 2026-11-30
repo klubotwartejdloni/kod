@@ -77,3 +77,5 @@ for i, text in enumerate(paras):
 doc.save(path)
 print("Dopisano fragment 3.")
 
+
+# trigger
