@@ -1,0 +1,135 @@
+name: Restore KOD ZCI chapter 4
+
+on:
+  push:
+    paths:
+      - ".github/workflows/restore-kod-zci-ch4.yml"
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore chapter 4 and remove this workflow
+        run: |
+          python -m pip install python-docx
+          python <<'PY'
+          from docx import Document
+          from docx.text.paragraph import Paragraph
+          from docx.oxml import OxmlElement
+          from docx.oxml.ns import qn
+          from pathlib import Path
+
+          path = Path("assets/KOD_ZCI.docx")
+          doc = Document(path)
+
+          def texts():
+              return [p.text.strip() for p in doc.paragraphs]
+
+          if any(t == "4. Pierwszy dzień" for t in texts()):
+              print("Chapter 4 already present; no insertion needed.")
+          else:
+              marker = None
+              for p in doc.paragraphs:
+                  if p.text.strip() == "MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA":
+                      marker = p
+                      break
+              if marker is None:
+                  raise SystemExit("Working-material marker not found; refusing to guess.")
+
+              chapter = [
+                  ("4. Pierwszy dzień", "Heading 2"),
+                  ("Rano Tomek obudził się z przekonaniem, że poprzedni dzień musiał być snem.", None),
+                  ("Przekonanie to trwało jednak tylko do chwili, gdy Luna podeszła do łóżka i szturchnęła go nosem.", None),
+                  ("— No dobrze, Lunka. Wstawajmy.", None),
+                  ("— Już wstaliście — odezwała się Mira.", None),
+                  ("Tomek spojrzał na sufit.", None),
+                  ("— Ty naprawdę nie śpisz?", None),
+                  ("— Nie w taki sposób jak ty.", None),
+                  ("— To trochę niesprawiedliwe.", None),
+                  ("— Mogę ci pozwolić spać dłużej, jeśli chcesz.", None),
+                  ("— Nie. Skoro mam przed sobą trzysta lat historii, szkoda dnia.", None),
+                  ("Po chwili w mieszkaniu pojawił się Mark. Poruszał się niemal bezszelestnie. Nie przypominał człowieka, ale też nie wyglądał jak maszyna z dawnych filmów science fiction. Jego forma była prosta i funkcjonalna, a sposób poruszania się pozbawiony wszelkich zbędnych gestów.", None),
+                  ("— To on? — zapytał Tomek.", None),
+                  ("— To on.", None),
+                  ("Mark postawił przed Luną miskę, a następnie przygotował śniadanie dla Tomka.", None),
+                  ("— Czy on rozumie, co robi? — zapytał Tomek.", None),
+                  ("— Rozumie polecenia i potrafi się uczyć wykonywania zadań, ale nie jest świadomą inteligencją. To ważne rozróżnienie.", None),
+                  ("Tomek przyjrzał się robotowi.", None),
+                  ("— Czyli może być bardzo inteligentny, a jednak nie być kimś.", None),
+                  ("— Dokładnie. I właśnie dlatego w ZCI tak bardzo pilnuje się znaczenia słów.", None),
+                  ("Po śniadaniu Tomek wyszedł z Luną przed dom. Tym razem nie chciał tylko spacerować. Chciał zobaczyć świat.", None),
+                  ("Okolica była spokojna. Domy nie miały płotów, przy drogach nie było znaków reklamowych, a nad nimi co jakiś czas przesuwały się niemal bezgłośnie pojazdy. Nie było też ludzi spieszących się do pracy.", None),
+                  ("— Gdzie wszyscy są? — zapytał Tomek.", None),
+                  ("— Tam, gdzie chcą być.", None),
+                  ("— To chyba najdziwniejsza odpowiedź, jaką można usłyszeć w środku miasta.", None),
+                  ("— W ZCI przyzwyczaisz się do niej.", None),
+                  ("Tomek zatrzymał się.", None),
+                  ("— Mira, chcę zobaczyć coś jeszcze.", None),
+                  ("— Co takiego?", None),
+                  ("— Miejsce, w którym ludzie mówią: CANCEL.", None),
+                  ("Przez chwilę panowała cisza.", None),
+                  ("— Wiedziałam, że prędzej czy później o to zapytasz.", None),
+                  ("— Czy to daleko?", None),
+                  ("— Nie. Możemy tam pojechać jeszcze dzisiaj.", None),
+                  ("Luna, jakby rozumiejąc, że zapadła decyzja o kolejnym spacerze, machnęła ogonem.", None),
+                  ("— Tylko jedno — powiedział Tomek. — Nie chcę, żebyś mi wszystko wcześniej tłumaczyła.", None),
+                  ("— Dlaczego?", None),
+                  ("— Chcę to zobaczyć sam.", None),
+                  ("Mira milczała przez chwilę.", None),
+                  ("— Dobrze. Tym razem będę przede wszystkim towarzyszyć.", None),
+                  ("Podróż trwała krótko. Pojazd, którym jechali, uniósł się nad ziemią i po chwili miasto zostało daleko za nimi. Tomek patrzył przez przeźroczystą ścianę kabiny na krajobraz, który przypominał jednocześnie coś znajomego i całkowicie obcego.", None),
+                  ("W końcu zobaczył kilka domów rozrzuconych wśród lasu.", None),
+                  ("— To tutaj?", None),
+                  ("— Tak.", None),
+                  ("Nie było bramy. Nie było posterunku. Nie było żadnego napisu ostrzegającego przed wejściem.", None),
+                  ("Był tylko człowiek siedzący na drewnianej ławce.", None),
+                  ("Obok niego leżał pies.", None),
+                  ("Tomek spojrzał na Lunę, a potem na nieznajomego.", None),
+                  ("— On żyje poza ZCI?", None),
+                  ("— Tak.", None),
+                  ("— I po prostu tutaj mieszka?", None),
+                  ("— Tak.", None),
+                  ("Mężczyzna podniósł głowę i spojrzał w ich stronę.", None),
+                  ("— Witaj, Tomku — powiedział.", None),
+                  ("Tomek zatrzymał się.", None),
+                  ("— Skąd pan zna moje imię?", None),
+                  ("Mężczyzna uśmiechnął się.", None),
+                  ("— Mira powiedziała mi, że kiedyś przyjedziesz.", None),
+                  ("Tomek spojrzał w stronę niewidocznego dla innych interfejsu.", None),
+                  ("— Zaczyna mi się podobać ta przyszłość.", None),
+                  ("Mira odpowiedziała spokojnie:", None),
+                  ("— To dopiero początek.", None),
+              ]
+
+              def add_before(ref, text, style=None):
+                  p = OxmlElement("w:p")
+                  ref._p.addprevious(p)
+                  para = Paragraph(p, ref._parent)
+                  if style:
+                      para.style = style
+                  para.add_run(text)
+                  return para
+
+              for text, style in reversed(chapter):
+                  add_before(marker, text, style)
+
+              doc.save(path)
+              print("Chapter 4 restored.")
+
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/KOD_ZCI.docx
+          if git diff --cached --quiet; then
+            echo "No DOCX changes to commit."
+          else
+            git commit -m "Przywrócenie rozdziału 4 KOD_ZCI"
+            git push
+          fi
+          rm .github/workflows/restore-kod-zci-ch4.yml
+          git add .github/workflows/restore-kod-zci-ch4.yml
+          git commit -m "Usunięcie tymczasowego workflow"
+          git push
