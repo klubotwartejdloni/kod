@@ -89,7 +89,7 @@ jobs:
           "Mira odpowiedziała spokojnie:",
           "— To dopiero początek."
           ]
-          for s in reversed(chapter):
+          for s in chapter:
               p=OxmlElement("w:p")
               marker._p.addprevious(p)
               Paragraph(p, marker._parent).add_run(s)
