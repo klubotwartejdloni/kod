@@ -1,0 +1,57 @@
+name: Verify KOD ZCI story order
+
+on:
+  push:
+    paths:
+      - ".github/workflows/verify-kod-zci.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify DOCX structure
+        run: |
+          python -m pip install python-docx
+          python <<'PY'
+          from docx import Document
+          from pathlib import Path
+
+          doc = Document("assets/KOD_ZCI.docx")
+          ts = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+
+          required = [
+              "1. Przebudzenie",
+              "2. Pierwszy spacer",
+              "3. Rozmowa przy kominku",
+              "4. Pierwszy dzień",
+          ]
+          positions = []
+          for h in required:
+              if h not in ts:
+                  raise SystemExit(f"BRAK: {h}")
+              positions.append(ts.index(h))
+
+          if positions != sorted(positions):
+              raise SystemExit(f"ZŁA KOLEJNOŚĆ: {positions}")
+
+          marker = "MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA"
+          if marker not in ts:
+              raise SystemExit("BRAK separatora materiału roboczego")
+
+          if ts.index(marker) <= positions[-1]:
+              raise SystemExit("Materiał roboczy nie jest po czterech rozdziałach")
+
+          print("OK: 1 -> 2 -> 3 -> 4, a materiał roboczy jest po rozdziale 4.")
+          print("Pozycje:", positions)
+          PY
+      - name: Remove temporary verifier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/verify-kod-zci.yml
+          git add .github/workflows/verify-kod-zci.yml
+          git commit -m "Usunięcie tymczasowego weryfikatora KOD_ZCI"
+          git push
