@@ -23,11 +23,12 @@ jobs:
           ps=list(doc.paragraphs)
           h3=next(i for i,p in enumerate(ps) if p.text.strip()=="3. Rozmowa przy kominku")
           h4=next(i for i,p in enumerate(ps) if p.text.strip()=="4. Pierwszy dzień")
-          last_nonempty=max(i for i in range(h3+1,h4) if ps[i].text.strip())
-          for p in list(ps[last_nonempty+1:h4]):
+          last=next(i for i,p in enumerate(ps) if p.text.strip().startswith("Tomek jeszcze przez chwilę rozmyślał nad tym, co się wydarzyło"))
+          assert h3 < last < h4
+          for p in list(ps[last+1:h4]):
               p._element.getparent().remove(p._element)
           doc.save(path)
-          print("Removed paragraphs between", last_nonempty, "and chapter 4")
+          print("Removed stray paragraphs between", last, "and chapter 4")
           PY
       - name: Verify
         run: |
@@ -51,3 +52,5 @@ jobs:
           git push
 
 # trigger
+
+# trigger3
