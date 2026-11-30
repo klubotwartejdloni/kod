@@ -1,4 +1,5 @@
 name: Read KOD_ZCI
+# temporary trigger
 
 on:
   push:
