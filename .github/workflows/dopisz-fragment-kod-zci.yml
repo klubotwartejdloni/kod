@@ -33,7 +33,7 @@ jobs:
               ("Wieczorem Tomek wrócił z Luną w stronę domu. Spacer, który rano wydawał mu się początkiem wielkiej przygody, powoli zaczął przypominać zwyczajny dzień. I właśnie to było w tym wszystkim najbardziej niezwykłe.", False),
               ("Przy domu zobaczył kominek. Prawdziwy kominek, z ogniem, drewnem i zapachem, którego nie dało się pomylić z żadną syntetyczną imitacją.", False),
               ("— Tego się tutaj nie spodziewałem — powiedział.", False),
-              ("— Czego?", zapytała Mira.", False),
+              ("— Czego?", False),
               ("— Ognia. Po trzystu latach. Myślałem, że wszystko będzie mądrzejsze, czystsze i bardziej... nowoczesne.", False),
               ("— Jest. Ale ludzie nie zawsze chcą, żeby wszystko było nowe.", False),
               ("Luna położyła się przy kominku. Po chwili westchnęła i zamknęła oczy.", False),
