@@ -1,0 +1,47 @@
+name: naprawa-ch4-kod-zci
+on:
+  push:
+    branches: [main]
+jobs:
+  fix:
+    if: github.event.head_commit.message != 'Naprawa kolejności rozdziału 4 KOD_ZCI'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Napraw
+        run: |
+          python - <<'PY'
+          from docx import Document
+          from docx.oxml import OxmlElement
+          from docx.text.paragraph import Paragraph
+          path="assets/KOD_ZCI.docx"
+          doc=Document(path)
+          ps=list(doc.paragraphs)
+          start=next(i for i,p in enumerate(ps) if p.text.strip()=="4. Pierwszy dzień")
+          marker_i=next(i for i,p in enumerate(ps) if i>start and p.text.strip()=="MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA")
+          old=[p.text for p in ps[start:marker_i]]
+          for p in ps[start:marker_i]:
+              p._element.getparent().remove(p._element)
+          marker=next(p for p in doc.paragraphs if p.text.strip()=="MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA")
+          for s in old:
+              p=OxmlElement("w:p")
+              marker._p.addprevious(p)
+              Paragraph(p, marker._parent).add_run(s)
+          doc.save(path)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/KOD_ZCI.docx
+          git commit -m "Naprawa kolejności rozdziału 4 KOD_ZCI"
+          git push
+      - name: Usuń workflow
+        if: always()
+        run: |
+          rm -f .github/workflows/naprawa-ch4-kod-zci.yml
+          git add .github/workflows/naprawa-ch4-kod-zci.yml
+          git commit -m "Usunięcie tymczasowego workflow naprawy rozdziału 4" || true
+          git push || true
