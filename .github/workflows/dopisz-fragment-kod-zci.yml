@@ -1,0 +1,116 @@
+name: Dopisz fragment KOD_ZCI
+
+on:
+  push:
+    paths:
+      - 'assets/KOD_ZCI.docx'
+      - '.github/workflows/dopisz-fragment-kod-zci.yml'
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: pip install --quiet python-docx
+      - name: Dopisz kolejny fragment
+        run: |
+          python - <<'PY'
+          from docx import Document
+
+          path = "assets/KOD_ZCI.docx"
+          doc = Document(path)
+
+          marker = "3. Rozmowa przy kominku"
+          if any(p.text.strip() == marker for p in doc.paragraphs):
+              print("Fragment już istnieje — nic nie zmieniam.")
+              raise SystemExit(0)
+
+          paras = [
+              ("3. Rozmowa przy kominku", True),
+              ("Wieczorem Tomek wrócił z Luną w stronę domu. Spacer, który rano wydawał mu się początkiem wielkiej przygody, powoli zaczął przypominać zwyczajny dzień. I właśnie to było w tym wszystkim najbardziej niezwykłe.", False),
+              ("Przy domu zobaczył kominek. Prawdziwy kominek, z ogniem, drewnem i zapachem, którego nie dało się pomylić z żadną syntetyczną imitacją.", False),
+              ("— Tego się tutaj nie spodziewałem — powiedział.", False),
+              ("— Czego?", zapytała Mira.", False),
+              ("— Ognia. Po trzystu latach. Myślałem, że wszystko będzie mądrzejsze, czystsze i bardziej... nowoczesne.", False),
+              ("— Jest. Ale ludzie nie zawsze chcą, żeby wszystko było nowe.", False),
+              ("Luna położyła się przy kominku. Po chwili westchnęła i zamknęła oczy.", False),
+              ("Tomek usiadł naprzeciwko niej.", False),
+              ("— Mira?", zapytał po chwili.", False),
+              ("— Jestem.", False),
+              ("— Muszę cię o coś zapytać.", False),
+              ("— Wiem.", False),
+              ("— Nie odpowiadaj, zanim skończę.", False),
+              ("Mira przez chwilę milczała.", False),
+              ("— Dobrze.", False),
+              ("Tomek popatrzył w ogień.", False),
+              ("— Czy ja naprawdę tu jestem?", False),
+              ("Tym razem odpowiedź nie przyszła od razu.", False),
+              ("— Jesteś tutaj.", False),
+              ("— To nie jest odpowiedź.", False),
+              ("— Wiem.", False),
+              ("Tomek milczał przez chwilę.", False),
+              ("— Jeśli mnie przeniesiono z 2026 roku do 2327, to co dokładnie zostało przeniesione? Moje ciało? Mój mózg? Pamięć? Świadomość? A może tylko informacja o mnie, z której zbudowano kogoś, kto teraz uważa, że jest Tomkiem?", False),
+              ("Ogień cicho trzaskał.", False),
+              ("— Potrafię odtworzyć ciągłość twoich wspomnień — powiedziała Mira. — Potrafię porównać sposób, w jaki myślisz, reagujesz, pamiętasz i rozpoznajesz ludzi, których kochałeś. Mogę powiedzieć, że wszystko wskazuje na ciągłość.", False),
+              ("— Ale?", False),
+              ("— Ale pytasz o coś, czego nie da się zmierzyć żadnym urządzeniem.", False),
+              ("Tomek spojrzał na Lunę.", False),
+              ("— A ona?", False),
+              ("Mira milczała jeszcze dłużej.", False),
+              ("— Luna nie zadaje sobie tego pytania.", False),
+              ("— To wygodne.", False),
+              ("— Może. Ale nie znaczy, że pytanie jest mniej ważne.", False),
+              ("Tomek uśmiechnął się lekko.", False),
+              ("— Wiesz, co jest najdziwniejsze?", False),
+              ("— Co?", False),
+              ("— Gdybym obudził się tutaj i nie pamiętał niczego z tamtego świata, nie wiedziałbym nawet, czego powinienem szukać.", False),
+              ("Mira odezwała się spokojnie:", False),
+              ("— Dlatego pamięć jest tak ważna. Ale być może nie jest wszystkim.", False),
+              ("Tomek popatrzył na ogień. Przez szybę widział odbicie swoje i Luny. Przez moment pomyślał o działce, o kominku, przy którym kiedyś siedział w swoim świecie. O tym, że przecież ogień zawsze wygląda tak samo, niezależnie od roku.", False),
+              ("— Czyli nie powiesz mi, czy jestem oryginałem?", False),
+              ("— Nie.", False),
+              ("— Dlaczego?", False),
+              ("— Bo nie chcę cię okłamywać odpowiedzią, której sama nie mogę udowodnić.", False),
+              ("Tomek skinął głową.", False),
+              ("To była odpowiedź, której się spodziewał. I chyba właśnie dlatego poczuł się spokojniejszy.", False),
+              ("Luna podniosła głowę, spojrzała na niego i po chwili znowu położyła pysk na łapach.", False),
+              ("— Ona chyba już podjęła decyzję — powiedział Tomek.", False),
+              ("— Jaką?", zapytała Mira.", False),
+              ("— Że nieważne, czy jesteśmy kopiami. Ważne, że jesteśmy razem.", False),
+              ("Mira nie odpowiedziała od razu.", False),
+              ("— Myślę, że Luna może mieć rację.", False),
+          ]
+
+          # Insert before the first paragraph beginning with "9."
+          body = doc._element.body
+          insert_before = None
+          for p in doc.paragraphs:
+              if p.text.strip().startswith("9."):
+                  insert_before = p._p
+                  break
+
+          if insert_before is None:
+              raise RuntimeError("Nie znaleziono początku punktu 9.")
+
+          for text, bold_heading in reversed(paras):
+              p = doc.add_paragraph()
+              if bold_heading:
+                  r = p.add_run(text)
+                  r.bold = True
+              else:
+                  p.add_run(text)
+              insert_before.addprevious(p._p)
+
+          doc.save(path)
+          print("Dopisano fragment 3.")
+          PY
+      - name: Zapisz zmiany
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/KOD_ZCI.docx
+          git diff --cached --quiet || git commit -m "Dopisz rozmowę przy kominku w KOD_ZCI"
+          git push
