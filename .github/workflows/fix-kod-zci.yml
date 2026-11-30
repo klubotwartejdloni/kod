@@ -1,0 +1,51 @@
+name: Fix KOD_ZCI continuity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-kod-zci.yml'
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Remove stray reversed block before chapter 4
+        run: |
+          python -m pip install --quiet python-docx
+          python - <<'PY'
+          from docx import Document
+          path="assets/KOD_ZCI.docx"
+          doc=Document(path)
+          ps=list(doc.paragraphs)
+          h3=next(i for i,p in enumerate(ps) if p.text.strip()=="3. Rozmowa przy kominku")
+          h4=next(i for i,p in enumerate(ps) if p.text.strip()=="4. Pierwszy dzień")
+          last_nonempty=max(i for i in range(h3+1,h4) if ps[i].text.strip())
+          for p in list(ps[last_nonempty+1:h4]):
+              p._element.getparent().remove(p._element)
+          doc.save(path)
+          print("Removed paragraphs between", last_nonempty, "and chapter 4")
+          PY
+      - name: Verify
+        run: |
+          python - <<'PY'
+          from docx import Document
+          d=Document("assets/KOD_ZCI.docx")
+          ps=list(d.paragraphs)
+          h=[(i,p.text.strip()) for i,p in enumerate(ps) if p.text.strip() in ["3. Rozmowa przy kominku","4. Pierwszy dzień","MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA"]]
+          print(h)
+          assert [x[1] for x in h]==["3. Rozmowa przy kominku","4. Pierwszy dzień","MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA"]
+          h4=next(i for i,p in enumerate(ps) if p.text.strip()=="4. Pierwszy dzień")
+          assert ps[h4+1].text.strip()=="Rano Tomek obudził się z przekonaniem, że poprzedni dzień musiał być snem."
+          assert ps[h4+2].text.strip()=="Przekonanie to trwało jednak tylko do chwili, gdy Luna podeszła do łóżka i szturchnęła go nosem."
+          PY
+      - name: Commit
+        run: |
+          git config user.name "KOD_ZCI repair"
+          git config user.email "actions@github.com"
+          git add assets/KOD_ZCI.docx
+          git commit -m "Naprawa spójności KOD_ZCI przed rozdziałem 4"
+          git push
