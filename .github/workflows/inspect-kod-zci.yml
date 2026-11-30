@@ -32,3 +32,5 @@ jobs:
           git add KOD_ZCI_FULL.txt
           git commit -m "TEMP: extract KOD_ZCI for inspection" || true
           git push
+
+# trigger
