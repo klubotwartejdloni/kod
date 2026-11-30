@@ -10,9 +10,10 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Napraw
+      - name: Napraw rozdzial 4
         run: |
-          python - <<'PY'
+          python -m pip install python-docx
+          python <<'PY'
           from docx import Document
           from docx.oxml import OxmlElement
           from docx.text.paragraph import Paragraph
@@ -20,28 +21,99 @@ jobs:
           doc=Document(path)
           ps=list(doc.paragraphs)
           start=next(i for i,p in enumerate(ps) if p.text.strip()=="4. Pierwszy dzień")
-          marker_i=next(i for i,p in enumerate(ps) if i>start and p.text.strip()=="MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA")
-          old=[p.text for p in ps[start:marker_i]]
-          for p in ps[start:marker_i]:
+          end=next(i for i,p in enumerate(ps) if i>start and p.text.strip()=="MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA")
+          for p in ps[start:end]:
               p._element.getparent().remove(p._element)
           marker=next(p for p in doc.paragraphs if p.text.strip()=="MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA")
-          for s in old:
+          chapter=[
+          "4. Pierwszy dzień",
+          "Rano Tomek obudził się z przekonaniem, że poprzedni dzień musiał być snem.",
+          "Przekonanie to trwało jednak tylko do chwili, gdy Luna podeszła do łóżka i szturchnęła go nosem.",
+          "— No dobrze, Lunka. Wstawajmy.",
+          "— Już wstaliście — odezwała się Mira.",
+          "Tomek spojrzał na sufit.",
+          "— Ty naprawdę nie śpisz?",
+          "— Nie w taki sposób jak ty.",
+          "— To trochę niesprawiedliwe.",
+          "— Mogę ci pozwolić spać dłużej, jeśli chcesz.",
+          "— Nie. Skoro mam przed sobą trzysta lat historii, szkoda dnia.",
+          "Po chwili w mieszkaniu pojawił się Mark. Poruszał się niemal bezszelestnie. Nie przypominał człowieka, ale też nie wyglądał jak maszyna z dawnych filmów science fiction. Jego forma była prosta i funkcjonalna, a sposób poruszania się pozbawiony wszelkich zbędnych gestów.",
+          "— To on? — zapytał Tomek.",
+          "— To on.",
+          "Mark postawił przed Luną miskę, a następnie przygotował śniadanie dla Tomka.",
+          "— Czy on rozumie, co robi? — zapytał Tomek.",
+          "— Rozumie polecenia i potrafi się uczyć wykonywania zadań, ale nie jest świadomą inteligencją. To ważne rozróżnienie.",
+          "Tomek przyjrzał się robotowi.",
+          "— Czyli może być bardzo inteligentny, a jednak nie być kimś.",
+          "— Dokładnie. I właśnie dlatego w ZCI tak bardzo pilnuje się znaczenia słów.",
+          "Po śniadaniu Tomek wyszedł z Luną przed dom. Tym razem nie chciał tylko spacerować. Chciał zobaczyć świat.",
+          "Okolica była spokojna. Domy nie miały płotów, przy drogach nie było znaków reklamowych, a nad nimi co jakiś czas przesuwały się niemal bezgłośnie pojazdy. Nie było też ludzi spieszących się do pracy.",
+          "— Gdzie wszyscy są? — zapytał Tomek.",
+          "— Tam, gdzie chcą być.",
+          "— To chyba najdziwniejsza odpowiedź, jaką można usłyszeć w środku miasta.",
+          "— W ZCI przyzwyczaisz się do niej.",
+          "Tomek zatrzymał się.",
+          "— Mira, chcę zobaczyć coś jeszcze.",
+          "— Co takiego?",
+          "— Miejsce, w którym ludzie mówią: CANCEL.",
+          "Przez chwilę panowała cisza.",
+          "— Wiedziałam, że prędzej czy później o to zapytasz.",
+          "— Czy to daleko?",
+          "— Nie. Możemy tam pojechać jeszcze dzisiaj.",
+          "Luna, jakby rozumiejąc, że zapadła decyzja o kolejnym spacerze, machnęła ogonem.",
+          "— Tylko jedno — powiedział Tomek. — Nie chcę, żebyś mi wszystko wcześniej tłumaczyła.",
+          "— Dlaczego?",
+          "— Chcę to zobaczyć sam.",
+          "Mira milczała przez chwilę.",
+          "— Dobrze. Tym razem będę przede wszystkim towarzyszyć.",
+          "Podróż trwała krótko. Pojazd, którym jechali, uniósł się nad ziemią i po chwili miasto zostało daleko za nimi. Tomek patrzył przez przeźroczystą ścianę kabiny na krajobraz, który przypominał jednocześnie coś znajomego i całkowicie obcego.",
+          "W końcu zobaczył kilka domów rozrzuconych wśród lasu.",
+          "— To tutaj?",
+          "— Tak.",
+          "Nie było bramy. Nie było posterunku. Nie było żadnego napisu ostrzegającego przed wejściem.",
+          "Był tylko człowiek siedzący na drewnianej ławce.",
+          "Obok niego leżał pies.",
+          "Tomek spojrzał na Lunę, a potem na nieznajomego.",
+          "— On żyje poza ZCI?",
+          "— Tak.",
+          "— I po prostu tutaj mieszka?",
+          "— Tak.",
+          "Mężczyzna podniósł głowę i spojrzał w ich stronę.",
+          "— Witaj, Tomku — powiedział.",
+          "Tomek zatrzymał się.",
+          "— Skąd pan zna moje imię?",
+          "Mężczyzna uśmiechnął się.",
+          "— Mira powiedziała mi, że kiedyś przyjedziesz.",
+          "Tomek spojrzał w stronę niewidocznego dla innych interfejsu.",
+          "— Zaczyna mi się podobać ta przyszłość.",
+          "Mira odpowiedziała spokojnie:",
+          "— To dopiero początek."
+          ]
+          for s in reversed(chapter):
               p=OxmlElement("w:p")
               marker._p.addprevious(p)
               Paragraph(p, marker._parent).add_run(s)
           doc.save(path)
           PY
-      - name: Commit
+      - name: Weryfikacja
+        run: |
+          python -m pip install python-docx
+          python <<'PY'
+          from docx import Document
+          ps=[p.text.strip() for p in Document("assets/KOD_ZCI.docx").paragraphs if p.text.strip()]
+          req=["1. Przebudzenie","2. Pierwszy spacer","3. Rozmowa przy kominku","4. Pierwszy dzień","MATERIAŁ ROBOCZY — PLAN I ZAŁOŻENIA"]
+          pos=[ps.index(x) for x in req]
+          assert pos==sorted(pos)
+          i=ps.index("4. Pierwszy dzień")
+          expected=["Rano Tomek obudził się z przekonaniem, że poprzedni dzień musiał być snem.","Przekonanie to trwało jednak tylko do chwili, gdy Luna podeszła do łóżka i szturchnęła go nosem.","— No dobrze, Lunka. Wstawajmy."]
+          assert ps[i+1:i+4]==expected
+          print("WERYFIKACJA OK")
+          PY
+      - name: Zapisz i usun workflow
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/KOD_ZCI.docx
+          rm -f .github/workflows/naprawa-ch4-kod-zci.yml
+          git add assets/KOD_ZCI.docx .github/workflows/naprawa-ch4-kod-zci.yml
           git commit -m "Naprawa kolejności rozdziału 4 KOD_ZCI"
           git push
-      - name: Usuń workflow
-        if: always()
-        run: |
-          rm -f .github/workflows/naprawa-ch4-kod-zci.yml
-          git add .github/workflows/naprawa-ch4-kod-zci.yml
-          git commit -m "Usunięcie tymczasowego workflow naprawy rozdziału 4" || true
-          git push || true
