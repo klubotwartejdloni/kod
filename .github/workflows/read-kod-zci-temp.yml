@@ -1,0 +1,35 @@
+name: Temporary Read KOD_ZCI
+on:
+  push:
+    branches:
+      - tmp-read-kod-zci-20261201
+    paths:
+      - 'assets/KOD_ZCI.docx'
+      - '.github/workflows/read-kod-zci-temp.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Extract DOCX text
+        run: |
+          python -m pip install --quiet python-docx
+          python - <<'PY'
+          from docx import Document
+          from pathlib import Path
+          doc = Document("assets/KOD_ZCI.docx")
+          out=[]
+          for p in doc.paragraphs:
+              if p.text.strip():
+                  out.append(p.text)
+          Path("assets/KOD_ZCI_extracted.txt").write_text("\n".join(out)+"\n", encoding="utf-8")
+          PY
+      - name: Commit extracted text
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/KOD_ZCI_extracted.txt
+          git commit -m "Temporary extract KOD_ZCI"
+          git push
