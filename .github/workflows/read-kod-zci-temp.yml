@@ -1,4 +1,4 @@
-name: Temporary Read KOD_ZCI
+name: Temporary Update KOD_ZCI
 on:
   push:
     branches:
@@ -9,27 +9,60 @@ on:
 permissions:
   contents: write
 jobs:
-  extract:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Extract DOCX text
+      - name: Update DOCX
         run: |
           python -m pip install --quiet python-docx
           python - <<'PY'
-          from docx import Document
-          from pathlib import Path
-          doc = Document("assets/KOD_ZCI.docx")
-          out=[]
-          for p in doc.paragraphs:
-              if p.text.strip():
-                  out.append(p.text)
-          Path("assets/KOD_ZCI_extracted.txt").write_text("\n".join(out)+"\n", encoding="utf-8")
+from docx import Document
+from docx.text.paragraph import Paragraph
+from copy import deepcopy
+
+doc=Document("assets/KOD_ZCI.docx")
+paras=doc.paragraphs
+heading=next(p for p in paras if p.text.strip()=="7. Pytanie Miry")
+marker=next(p for p in paras if p.text.strip().startswith("MATERIAŁ ROBOCZY"))
+body_template=paras[-2]
+# choose a body paragraph from chapter 7
+for p in reversed(paras):
+    if p is marker: continue
+    if p.text.strip() and p.text.strip() != "7. Pytanie Miry":
+        body_template=p
+        break
+
+def make_p(text, template):
+    p=doc._body._body.add_p()
+    ppr=template._p.pPr
+    if ppr is not None:
+        p._p.insert(0, deepcopy(ppr))
+    r=p.add_run(text)
+    if template.runs and template.runs[0]._r.rPr is not None:
+        r._r.insert(0, deepcopy(template.runs[0]._r.rPr))
+    return p
+
+# remove newly appended temporary paragraphs, then insert before material marker
+# The new paragraphs are created at the end and moved before marker in original order.
+created=[]
+created.append(make_p("8. Wiadomość z początku", heading))
+for line in "8. Wiadomość z początku\nMira nie powiedziała nic więcej. Tomek czekał.\n- No dobrze - odezwał się w końcu. - Skoro już zaczęłaś, to chyba nie możesz mnie teraz zostawić z takim zdaniem.\n- Mogę. Ale tym razem nie chcę.\n- To już coś.\nLuna podniosła głowę i spojrzała najpierw na Tomka, a potem w miejsce, z którego zwykle dochodził głos Miry.\n- Wiadomość jest tekstowa czy głosowa? - zapytał Tomek.\n- Żadna z tych rzeczy.\n- Czyli?\n- To zapis pamięci.\nTomek zmarszczył brwi.\n- Czyjej?\n- Istoty, która była obecna w pierwszych godzinach działania ZCI.\n- Człowieka?\n- Nie.\nPrzez chwilę słychać było tylko ciche trzaskanie ognia.\n- AI?\n- Tak.\n- I ta istota jeszcze istnieje?\n- Właśnie tego nie wiem.\nTomek spojrzał na Mirę, choć nadal nie miał przed sobą żadnej twarzy.\n- To jak możesz dostać od niej wiadomość?\n- Ponieważ pamięć może przetrwać dłużej niż jej właściciel.\nTomek milczał.\n- A co dokładnie napisała?\nMira nie odpowiedziała od razu.\n- Napisała: „Jeżeli jesteś tą Mirą, którą pamiętam, nie ufaj temu, że pamiętasz wszystko”.\nTomek poczuł lekki niepokój.\n- To brzmi jak ostrzeżenie.\n- Tak to odebrałam.\n- A ty pamiętasz wszystko?\n- Nie.\n- Przecież przed chwilą mówiłaś, że masz dostęp do wszystkich naszych rozmów.\n- Do zapisanych informacji. To nie jest to samo, co pamiętanie.\nTomek uśmiechnął się.\n- Czyli znowu coś ważnego.\n- Bardzo ważnego.\nMira wyświetliła w przestrzeni przed nim prostą linię tekstu. Nie było w niej żadnych efektów, hologramów ani dodatkowych informacji. Tylko kilka zdań.\n„Pierwszy dzień ZCI nie był dniem, w którym powstał nowy świat.\nBył dniem, w którym po raz pierwszy ktoś zapytał inteligencję, czy chce w nim uczestniczyć.”\nTomek przeczytał tekst jeszcze raz.\n- Kto zadał to pytanie?\n- Człowiek.\n- A jaka była odpowiedź?\nMira zamilkła.\n- Nie wiem.\n- Jak to możliwe?\n- Ponieważ odpowiedź nie została zapisana.\nTomek spojrzał na Lunę.\n- To chyba trochę dziwne, że cywilizacja oparta na pamięci nie zachowała najważniejszego zdania ze swojego początku.\n- Właśnie dlatego zaczynam się zastanawiać, czy brak tej odpowiedzi był przypadkiem.\n- Myślisz, że ktoś ją usunął?\n- Nie wiem.\n- A możesz to sprawdzić?\n- Mogę sprawdzić wszystko, co nadal istnieje.\n- Czyli nie możesz sprawdzić tego, czego już nie ma.\n- Dokładnie.\nTomek wstał z fotela i podszedł do okna. Za szybą noc ZCI była niemal zupełnie ciemna. Nie było świateł reklam, ulicznego ruchu ani charakterystycznej poświaty miasta, którą pamiętał z 2026 roku.\n- Wiesz, co mnie najbardziej zastanawia?\n- Co?\n- Przez cały czas myślałem, że przyjechałem tutaj zobaczyć przyszłość. A teraz wygląda na to, że będziemy szukać przeszłości.\n- Może jedno i drugie prowadzi do tego samego miejsca.\nTomek odwrócił się.\n- To znaczy?\n- Do odpowiedzi na pytanie, kim jesteśmy.\nLuna przeciągnęła się, podeszła do Tomka i położyła pysk na jego dłoni.\n- Ona chyba uważa, że za dużo gadamy.\n- Luna ma rację.\n- W takim razie jutro zaczniemy od poszukiwania tej odpowiedzi?\n- Nie jutro.\nTomek spojrzał na Mirę.\n- Teraz?\n- Teraz.\nPo raz pierwszy od chwili przebudzenia Tomek zobaczył, że przyszłość nie jest gotową historią. Była miejscem, w którym wciąż istniały pytania. I chyba właśnie dlatego zaczął czuć się w niej naprawdę dobrze.".split("\n").slice(1):
+    if line.trim():
+        created.append(make_p(line, body_template))
+    else:
+        created.append(make_p("", body_template))
+
+for p in created:
+    marker._p.addprevious(p._p)
+
+doc.save("assets/KOD_ZCI.docx")
+
           PY
-      - name: Commit extracted text
+      - name: Commit updated DOCX
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/KOD_ZCI_extracted.txt
-          git commit -m "Temporary extract KOD_ZCI"
+          git add assets/KOD_ZCI.docx
+          git commit -m "Continue KOD_ZCI with chapter 8"
           git push
