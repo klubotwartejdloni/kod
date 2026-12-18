@@ -45,9 +45,20 @@ img {
   object-fit: contain;
   margin: 0 auto;
 }
+.visit-count {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  right: 12px;
+  color: #fffaf0;
+  font: 500 13px/1 Arial, sans-serif;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+}
 @media (max-width: 700px) {
   body { padding: 16px; }
   main { padding: 24px; }
+  .visit-count { top: 8px; right: 10px; font-size: 11px; }
 }
   </style>
 </head>
@@ -66,5 +77,20 @@ img {
 
     <p style="text-align:center; margin-top:32px; font-size:13px; opacity:0.7;">© 2026 Tomek / Mira / Luna</p>
   </main>
+
+  <div class="visit-count" aria-label="Licznik odwiedzin" aria-live="polite">
+    <span id="visit-number">…</span>
+  </div>
+
+  <script>
+    fetch('https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_20261218', {cache:'no-store'})
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('visit-number').textContent = data.value;
+      })
+      .catch(() => {
+        document.getElementById('visit-number').textContent = '—';
+      });
+  </script>
 </body>
 </html>
