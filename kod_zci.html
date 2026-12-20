@@ -88,7 +88,7 @@ img {
     <p class="download-links" style="text-align:center; margin:0 0 24px; font-size:16px;">
       <a href="assets/KOD_ZCI.pdf" download="KOD_ZCI.pdf">Pobierz PDF</a>
       &nbsp;&nbsp;&nbsp;
-      <a href="https://raw.githubusercontent.com/klubotwartejdloni/kod/main/assets/KOD_ZCI.docx">Pobierz DOCX</a>
+      <a href="assets/KOD_ZCI.docx" id="download-docx">Pobierz DOCX</a>
     </p>
 
     <img src="assets/Kod_ZCI_okladka.png" alt="Okładka KOD_ZCI">
@@ -107,5 +107,30 @@ img {
         document.getElementById('visit-number').textContent = '—';
       });
   </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const link = document.getElementById('download-docx');
+  if (!link) return;
+  link.addEventListener('click', async function (event) {
+    event.preventDefault();
+    try {
+      const response = await fetch('assets/KOD_ZCI.docx', { cache: 'no-store' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'KOD_ZCI.docx';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      window.location.href = 'assets/KOD_ZCI.docx';
+    }
+  });
+});
+</script>
 </body>
 </html>
