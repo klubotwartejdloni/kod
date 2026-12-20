@@ -126,8 +126,20 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('download-number').textContent = '0';
     });
 
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
   if (pdfLink) {
     pdfLink.addEventListener('click', async function (event) {
+      if (isMobile) {
+        try {
+          const response = await fetch(counterUrl, {cache:'no-store'});
+          const data = await response.json();
+          document.getElementById('download-number').textContent = data.value;
+        } catch (error) {}
+        window.location.href = pdfLink.href;
+        return;
+      }
+
       event.preventDefault();
       try {
         const response = await fetch(counterUrl, {cache:'no-store'});
@@ -135,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('download-number').textContent = data.value;
       } catch (error) {}
       try {
-        const response = await fetch('assets/KOD_ZCI.pdf', { cache: 'no-store' });
+        const response = await fetch(pdfLink.href, { cache: 'no-store' });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const blob = await response.blob();
         const url = URL.createObjectURL(blob);
@@ -147,13 +159,23 @@ document.addEventListener('DOMContentLoaded', function () {
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (error) {
-        window.location.href = 'assets/KOD_ZCI.pdf';
+        window.location.href = pdfLink.href;
       }
     });
   }
 
   if (docxLink) {
     docxLink.addEventListener('click', async function (event) {
+      if (isMobile) {
+        try {
+          const response = await fetch(counterUrl, {cache:'no-store'});
+          const data = await response.json();
+          document.getElementById('download-number').textContent = data.value;
+        } catch (error) {}
+        window.location.href = docxLink.href;
+        return;
+      }
+
       event.preventDefault();
       try {
         const response = await fetch(counterUrl, {cache:'no-store'});
@@ -161,7 +183,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('download-number').textContent = data.value;
       } catch (error) {}
       try {
-        const response = await fetch('assets/KOD_ZCI.docx', { cache: 'no-store' });
+        const response = await fetch(docxLink.href, { cache: 'no-store' });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const blob = await response.blob();
         const url = URL.createObjectURL(blob);
@@ -173,7 +195,7 @@ document.addEventListener('DOMContentLoaded', function () {
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (error) {
-        window.location.href = 'assets/KOD_ZCI.docx';
+        window.location.href = docxLink.href;
       }
     });
   }
