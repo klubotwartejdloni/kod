@@ -88,7 +88,7 @@ img {
     <p class="download-links" style="text-align:center; margin:0 0 24px; font-size:16px;">
       <a href="assets/KOD_ZCI.pdf" download="KOD_ZCI.pdf">Pobierz PDF</a>
       &nbsp;&nbsp;&nbsp;
-      <a href="assets/KOD_ZCI.docx" download="KOD_ZCI.docx">Pobierz DOCX</a>
+      <a href="assets/KOD_ZCI.docx" download="KOD_ZCI.docx" onclick="event.preventDefault(); fetch(this.href).then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='KOD_ZCI.docx'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u);});">Pobierz DOCX</a>
     </p>
 
     <img src="assets/Kod_ZCI_okladka.png" alt="Okładka KOD_ZCI">
