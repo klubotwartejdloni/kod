@@ -98,7 +98,6 @@ img {
     <p style="text-align:center; margin-top:32px; font-size:13px; opacity:0.7;">© 2026 Tomek / Mira / Luna</p>
   </main>
 
-
   <script>
     fetch('https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_20261218', {cache:'no-store'})
       .then(response => response.json())
@@ -126,10 +125,28 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
   if (pdfLink) {
-    pdfLink.addEventListener('click', function (event) {
+    pdfLink.addEventListener('click', async function (event) {
       event.preventDefault();
-      fetch(counterUrl, {cache:'no-store'})
-        .finally(() => { window.location.href = this.href; });
+      try {
+        const response = await fetch(counterUrl, {cache:'no-store'});
+        const data = await response.json();
+        document.getElementById('download-number').textContent = data.value;
+      } catch (error) {}
+      try {
+        const response = await fetch('assets/KOD_ZCI.pdf', { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'KOD_ZCI.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (error) {
+        window.location.href = 'assets/KOD_ZCI.pdf';
+      }
     });
   }
 
