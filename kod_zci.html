@@ -111,11 +111,11 @@ img {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_downloads_20261221_v3';
+  const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_downloads_20261220_v2';
   const pdfLink = document.querySelector('a[href="assets/KOD_ZCI.pdf"]');
   const docxLink = document.getElementById('download-docx');
 
-  const counterGetUrl = 'https://countapi.mileshilliard.com/api/v1/get/klubotwartejdloni_book_downloads_20261221_v3';
+  const counterGetUrl = 'https://countapi.mileshilliard.com/api/v1/get/klubotwartejdloni_book_downloads_20261220_v2';
 
   fetch(counterGetUrl, {cache:'no-store'})
     .then(response => response.json())
