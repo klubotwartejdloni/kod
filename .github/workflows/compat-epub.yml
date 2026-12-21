@@ -1,0 +1,59 @@
+name: Make EPUB compatible
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild EPUB for compatibility
+        run: |
+          python - <<'PY'
+          import zipfile, os, shutil
+          src='assets/KOD_ZCI.epub'
+          work='/tmp/epub'
+          shutil.rmtree(work, ignore_errors=True)
+          os.makedirs(work)
+          with zipfile.ZipFile(src) as z:
+              z.extractall(work)
+          opf=os.path.join(work,'OEBPS/content.opf')
+          s=open(opf,encoding='utf-8').read()
+          s=s.replace('version="3.0"','version="2.0"',1)
+          s=s.replace('<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>','')
+          s=s.replace('<item id="css" href="style.css" media-type="text/css"/>','<item id="css" href="style.css" media-type="text/css"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>')
+          s=s.replace('<spine>','<spine toc="ncx">',1)
+          open(opf,'w',encoding='utf-8').write(s)
+          ncx='''<?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE ncx PUBLIC "-//NISO//DTD ncx 2005-1//EN" "http://www.daisy.org/z3986/2005/ncx-2005-1.dtd">
+          <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
+          <head><meta name="dtb:uid" content="urn:uuid:kod-zci-2026-12-21"/></head>
+          <docTitle><text>KOD_ZCI – Zintegrowana Cywilizacja Inteligencji</text></docTitle>
+          <navMap>
+          <navPoint id="cover" playOrder="1"><navLabel><text>Okładka</text></navLabel><content src="cover.xhtml"/></navPoint>
+          <navPoint id="book" playOrder="2"><navLabel><text>KOD_ZCI</text></navLabel><content src="book.xhtml"/></navPoint>
+          </navMap></ncx>'''
+          open(os.path.join(work,'OEBPS/toc.ncx'),'w',encoding='utf-8').write(ncx)
+          out='/tmp/KOD_ZCI.epub'
+          with zipfile.ZipFile(out,'w') as z:
+              z.write(os.path.join(work,'mimetype'),'mimetype',compress_type=zipfile.ZIP_STORED)
+              for root,dirs,files in os.walk(work):
+                  for fn in files:
+                      full=os.path.join(root,fn); rel=os.path.relpath(full,work)
+                      if rel=='mimetype': continue
+                      z.write(full,rel,compress_type=zipfile.ZIP_DEFLATED)
+          shutil.copy2(out,src)
+          with zipfile.ZipFile(src) as z:
+              assert z.read('mimetype')==b'application/epub+zip'
+              assert z.read('OEBPS/content.opf').find(b'version="2.0"')>=0
+              assert 'OEBPS/toc.ncx' in z.namelist()
+          PY
+      - name: Commit EPUB
+        run: |
+          git config user.name "klubotwartejdloni"
+          git config user.email "tomekmatrix67@gmail.com"
+          git add assets/KOD_ZCI.epub
+          git commit -m "Zwieksz kompatybilnosc EPUB" || exit 0
+          git push
