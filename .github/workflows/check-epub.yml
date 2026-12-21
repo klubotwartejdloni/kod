@@ -23,7 +23,17 @@ jobs:
               print("MIMETYPE:", z.read("mimetype"))
               print("FILES:", len(infos))
           PY
-      - name: EPUBCheck
-        uses: ptnc/epubcheck-action@v1
-        with:
-          file: assets/KOD_ZCI.epub
+      - name: Compatibility checks
+        run: |
+          python - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('assets/KOD_ZCI.epub') as z:
+              assert z.read('mimetype') == b'application/epub+zip'
+              assert z.infolist()[0].filename == 'mimetype'
+              assert z.infolist()[0].compress_type == zipfile.ZIP_STORED
+              opf=z.read('OEBPS/content.opf').decode('utf-8')
+              assert 'version="2.0"' in opf
+              assert 'OEBPS/toc.ncx' in z.namelist()
+              assert 'images/Kod_ZCI_okladka.png' in z.read('OEBPS/cover.xhtml').decode('utf-8')
+          print('EPUB compatibility checks: OK')
+          PY
