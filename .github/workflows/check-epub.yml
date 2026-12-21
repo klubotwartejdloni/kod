@@ -1,0 +1,28 @@
+name: Check EPUB
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate EPUB
+        run: |
+          set -eux
+          file assets/KOD_ZCI.epub
+          unzip -t assets/KOD_ZCI.epub
+          python - <<'PY'
+          import zipfile
+          p='assets/KOD_ZCI.epub'
+          with zipfile.ZipFile(p) as z:
+              infos=z.infolist()
+              print("FIRST:", infos[0].filename, infos[0].compress_type, infos[0].file_size)
+              print("MIMETYPE:", z.read("mimetype"))
+              print("FILES:", len(infos))
+          PY
+      - name: EPUBCheck
+        uses: ptnc/epubcheck-action@v1
+        with:
+          file: assets/KOD_ZCI.epub
