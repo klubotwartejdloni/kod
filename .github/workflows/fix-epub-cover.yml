@@ -1,0 +1,50 @@
+name: Fix EPUB cover
+on:
+  push:
+    paths:
+      - ".github/workflows/fix-epub-cover.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add cover to EPUB
+        run: |
+          python - <<'PY'
+          import zipfile, shutil, tempfile, os, re
+          from pathlib import Path
+          epub=Path("assets/KOD_ZCI.epub")
+          cover=Path("assets/Kod_ZCI_okladka.png")
+          tmp=Path("assets/KOD_ZCI.fixed.epub")
+          with zipfile.ZipFile(epub,"r") as z:
+              names=z.namelist()
+              opf_name=next(n for n in names if n.lower().endswith(".opf"))
+              opf=z.read(opf_name).decode("utf-8")
+              root=Path(opf_name).parent
+              image_name="images/Kod_ZCI_okladka.png"
+              image_path=(root/image_name).as_posix() if str(root)!="." else image_name
+              if image_path not in names:
+                  opf=re.sub(r'(<manifest[^>]*>)', r'\1', opf, count=1)
+                  manifest_end=opf.find("</manifest>")
+                  item='    <item id="cover-image" href="'+image_name+'" media-type="image/png" properties="cover-image"/>\n'
+                  opf=opf[:manifest_end]+item+opf[manifest_end:]
+              if 'properties="cover-image"' not in opf:
+                  manifest_end=opf.find("</manifest>")
+                  item='    <item id="cover-image" href="'+image_name+'" media-type="image/png" properties="cover-image"/>\n'
+                  opf=opf[:manifest_end]+item+opf[manifest_end:]
+              with zipfile.ZipFile(tmp,"w") as out:
+                  for n in names:
+                      if n==opf_name: out.writestr(n,opf.encode("utf-8"),compress_type=zipfile.ZIP_DEFLATED)
+                      else: out.writestr(n,z.read(n),compress_type=zipfile.ZIP_STORED if n=="mimetype" else zipfile.ZIP_DEFLATED)
+                  out.writestr(image_path,cover.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+          shutil.move(tmp,epub)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/KOD_ZCI.epub
+          git commit -m "Dodaj właściwą okładkę do EPUB" || exit 0
+          git push
