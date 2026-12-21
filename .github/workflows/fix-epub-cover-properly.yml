@@ -1,45 +1,36 @@
-name: Fix EPUB Cover Properly
+name: Build Fixed EPUB Artifact
 on:
   push:
     paths:
       - '.github/workflows/fix-epub-cover-properly.yml'
 jobs:
-  fix:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Fix cover page and metadata
         run: |
           python - <<'PY'
-          import zipfile, shutil, re
+          import zipfile, shutil
           from pathlib import Path
-          epub=Path('assets/KOD_ZCI.epub')
-          tmp=Path('assets/KOD_ZCI.fixed.epub')
+          epub=Path('assets/KOD_ZCI.epub'); tmp=Path('assets/KOD_ZCI.fixed.epub')
           with zipfile.ZipFile(epub,'r') as z:
-              names=z.namelist()
-              data={n:z.read(n) for n in names}
-          opf_name='OEBPS/content.opf'
-          opf=data[opf_name].decode('utf-8')
-          cover=data['OEBPS/cover.xhtml'].decode('utf-8')
+              names=z.namelist(); data={n:z.read(n) for n in names}
+          opf_name='OEBPS/content.opf'; opf=data[opf_name].decode('utf-8'); cover=data['OEBPS/cover.xhtml'].decode('utf-8')
           if 'Kod_ZCI_okladka.png' not in cover:
               cover=cover.replace('<body class="cover">','<body class="cover"><div class="cover-image"><img src="images/Kod_ZCI_okladka.png" alt="Okładka książki KOD_ZCI" style="display:block;max-width:100%;height:auto;margin:0 auto 1em auto;"/></div>',1)
           if 'name="cover"' not in opf:
               opf=opf.replace('</metadata>','<meta name="cover" content="cover-image"/></metadata>',1)
           if 'properties="cover-image"' not in opf:
               opf=opf.replace('</manifest>','<item id="cover-image" href="images/Kod_ZCI_okladka.png" media-type="image/png" properties="cover-image"/></manifest>',1)
-          data['OEBPS/cover.xhtml']=cover.encode('utf-8')
-          data[opf_name]=opf.encode('utf-8')
+          data['OEBPS/cover.xhtml']=cover.encode('utf-8'); data[opf_name]=opf.encode('utf-8')
           with zipfile.ZipFile(tmp,'w') as out:
               out.writestr('mimetype',data['mimetype'],compress_type=zipfile.ZIP_STORED)
               for n in names:
-                  if n=='mimetype': continue
-                  out.writestr(n,data[n],compress_type=zipfile.ZIP_DEFLATED)
+                  if n!='mimetype': out.writestr(n,data[n],compress_type=zipfile.ZIP_DEFLATED)
           shutil.move(tmp,epub)
           PY
-      - name: Commit EPUB
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/KOD_ZCI.epub
-          git commit -m "Popraw okładkę EPUB" || exit 0
-          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KOD_ZCI-epub-fixed
+          path: assets/KOD_ZCI.epub
