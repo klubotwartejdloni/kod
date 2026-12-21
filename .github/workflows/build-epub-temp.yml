@@ -39,3 +39,5 @@ jobs:
           name: KOD_ZCI_epub
           path: KOD_ZCI.epub
           retention-days: 7
+
+# build helper
