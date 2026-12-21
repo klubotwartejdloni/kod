@@ -1,0 +1,240 @@
+name: Rebuild EPUB from DOCX
+
+on:
+  push:
+    paths:
+      - "assets/KOD_ZCI.docx"
+      - "assets/Kod_ZCI_okladka.png"
+      - ".github/workflows/rebuild-epub.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build EPUB
+        shell: bash
+        run: |
+          python -m pip install --quiet python-docx
+          python <<'PY'
+          from docx import Document
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
+          from lxml import etree
+          import html, re, shutil, os
+
+          root = Path.cwd()
+          docx_path = root / "assets" / "KOD_ZCI.docx"
+          cover_path = root / "assets" / "Kod_ZCI_okladka.png"
+          out = root / "assets" / "KOD_ZCI.epub"
+          work = root / "_epub_build"
+          if work.exists():
+              shutil.rmtree(work)
+          (work/"META-INF").mkdir(parents=True)
+          (work/"OEBPS"/"images").mkdir(parents=True)
+
+          doc = Document(str(docx_path))
+
+          # Copy cover.
+          shutil.copy2(cover_path, work/"OEBPS"/"images"/"cover.png")
+
+          # Extract embedded DOCX images and map relationship ids to EPUB paths.
+          rels = doc.part.rels
+          image_map = {}
+          media_dir = work/"OEBPS"/"images"
+          for rid, rel in rels.items():
+              if "image" in rel.reltype:
+                  src = rel.target_part.blob
+                  ext = Path(rel.target_part.partname).suffix.lower() or ".png"
+                  name = f"docx_{len(image_map)+1}{ext}"
+                  (media_dir/name).write_bytes(src)
+                  image_map[rid] = f"images/{name}"
+
+          def inline_html(p):
+              out = []
+              for child in p._p.iter():
+                  tag = etree.QName(child).localname
+                  if tag == "t" and child.text:
+                      out.append(html.escape(child.text))
+                  elif tag == "br":
+                      out.append("<br/>")
+                  elif tag == "tab":
+                      out.append("&#160;&#160;&#160;&#160;")
+                  elif tag == "drawing":
+                      for blip in child.iter():
+                          if etree.QName(blip).localname == "blip":
+                              rid = blip.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed")
+                              if rid in image_map:
+                                  out.append(f'<p class="image"><img src="{image_map[rid]}" alt="Ilustracja"/></p>')
+              return "".join(out).strip()
+
+          def runs_html(p):
+              # Preserve simple bold/italic/underline formatting without duplicating text.
+              result=[]
+              for r in p.runs:
+                  txt=html.escape(r.text or "")
+                  if not txt:
+                      continue
+                  if r.bold: txt=f"<strong>{txt}</strong>"
+                  if r.italic: txt=f"<em>{txt}</em>"
+                  if r.underline: txt=f"<u>{txt}</u>"
+                  result.append(txt)
+              if result:
+                  return "".join(result)
+              return inline_html(p)
+
+          # Build clean, reflowable XHTML from Word paragraphs.
+          body=[]
+          toc=[]
+          chapter=0
+          used_ids=set()
+
+          def slug(s):
+              x=re.sub(r"[^a-z0-9]+","-",s.lower()).strip("-")
+              return x or "section"
+
+          for p in doc.paragraphs:
+              text=(p.text or "").strip()
+              style=(p.style.name or "").lower()
+              if not text and not p._p.xpath(".//w:drawing"):
+                  continue
+
+              is_heading = style.startswith("heading")
+              level = 1
+              m=re.search(r"(\d+)", style)
+              if m:
+                  level=max(1,min(3,int(m.group(1))))
+              content=runs_html(p)
+              if not content:
+                  continue
+
+              if is_heading:
+                  sid=slug(text)
+                  base=sid; n=2
+                  while sid in used_ids:
+                      sid=f"{base}-{n}"; n+=1
+                  used_ids.add(sid)
+                  body.append(f'<h{level} id="{sid}">{content}</h{level}>')
+                  if level <= 2:
+                      toc.append((level,text,sid))
+              else:
+                  body.append(f"<p>{content}</p>")
+
+          # Add tables in a simple responsive form.
+          for table in doc.tables:
+              rows=[]
+              for row in table.rows:
+                  cells=[]
+                  for cell in row.cells:
+                      cells.append("<td>"+html.escape(cell.text.strip()).replace("\n","<br/>")+"</td>")
+                  rows.append("<tr>"+ "".join(cells) +"</tr>")
+              if rows:
+                  body.append('<div class="table-wrap"><table>'+ "".join(rows) +"</table></div>")
+
+          # XHTML escaping for title/author.
+          title="KOD_ZCI – Zintegrowana Cywilizacja Inteligencji"
+          author="Tomek / Mira / Luna"
+
+          (work/"mimetype").write_text("application/epub+zip", encoding="ascii")
+          (work/"META-INF"/"container.xml").write_text('''<?xml version="1.0" encoding="UTF-8"?>
+          <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+            <rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles>
+          </container>''', encoding="utf-8")
+
+          css='''body{font-family:serif;line-height:1.55;margin:0 5%;font-size:1em;color:#222}
+          h1{font-size:1.65em;margin:1.6em 0 .8em;line-height:1.2}
+          h2{font-size:1.35em;margin:1.4em 0 .7em;line-height:1.25}
+          h3{font-size:1.15em;margin:1.2em 0 .6em}
+          p{margin:.65em 0;text-align:left}
+          .image{text-align:center;margin:1em 0}
+          img{max-width:100%;height:auto}
+          .cover{text-align:center;margin:0;padding:0}
+          .cover img{display:block;width:100%;max-height:100vh;object-fit:contain;margin:0 auto}
+          .title{text-align:center;margin-top:30vh}
+          .title h1{font-size:2em}
+          .title p{font-size:1.1em}
+          .table-wrap{overflow-x:auto;margin:1em 0} table{border-collapse:collapse;width:100%}td{border:1px solid #999;padding:.4em}
+          a{color:inherit}'''
+          (work/"OEBPS"/"style.css").write_text(css,encoding="utf-8")
+
+          cover_x='''<?xml version="1.0" encoding="utf-8"?>
+          <html xmlns="http://www.w3.org/1999/xhtml"><head><title>Okładka</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
+          <body class="cover"><img src="images/cover.png" alt="Okładka książki KOD_ZCI"/></body></html>'''
+          (work/"OEBPS"/"cover.xhtml").write_text(cover_x,encoding="utf-8")
+
+          main_x=f'''<?xml version="1.0" encoding="utf-8"?>
+          <html xmlns="http://www.w3.org/1999/xhtml"><head><title>{html.escape(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
+          <body><div class="title"><h1>{html.escape(title)}</h1><p>{html.escape(author)}</p></div>{''.join(body)}</body></html>'''
+          (work/"OEBPS"/"content.xhtml").write_text(main_x,encoding="utf-8")
+
+          nav_items=[]
+          for level,text_,sid in toc:
+              nav_items.append(f'<li><a href="content.xhtml#{sid}">{html.escape(text_)}</a></li>')
+          nav='''<?xml version="1.0" encoding="utf-8"?>
+          <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Spis treści</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
+          <body><nav epub:type="toc" id="toc"><h1>Spis treści</h1><ol>'''+ "".join(nav_items) +'''</ol></nav></body></html>'''
+          (work/"OEBPS"/"nav.xhtml").write_text(nav,encoding="utf-8")
+
+          opf=f'''<?xml version="1.0" encoding="utf-8"?>
+          <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid">
+            <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+              <dc:identifier id="bookid">urn:uuid:KOD-ZCI-2026-12-21</dc:identifier>
+              <dc:title>{html.escape(title)}</dc:title>
+              <dc:creator>{html.escape(author)}</dc:creator>
+              <dc:language>pl</dc:language>
+              <meta property="dcterms:modified">2026-12-21T18:00:00Z</meta>
+            </metadata>
+            <manifest>
+              <item id="cover-image" href="images/cover.png" media-type="image/png" properties="cover-image"/>
+              <item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>
+              <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+              <item id="content" href="content.xhtml" media-type="application/xhtml+xml"/>
+              <item id="css" href="style.css" media-type="text/css"/>
+          '''
+          for p in media_dir.iterdir():
+              if p.name=="cover.png": continue
+              ext=p.suffix.lower()
+              mt={".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".gif":"image/gif",".svg":"image/svg+xml"}.get(ext)
+              if mt:
+                  opf += f'<item id="{p.stem}" href="images/{p.name}" media-type="{mt}"/>'
+          opf += '''</manifest><spine><itemref idref="cover"/><itemref idref="content"/><itemref idref="nav"/></spine></package>'''
+          (work/"OEBPS"/"content.opf").write_text(opf,encoding="utf-8")
+
+          # EPUB: mimetype must be first and uncompressed.
+          with ZipFile(out,"w") as z:
+              z.write(work/"mimetype","mimetype",compress_type=ZIP_STORED)
+              for f in sorted((work/"META-INF").rglob("*")):
+                  if f.is_file(): z.write(f,f.relative_to(work).as_posix(),compress_type=ZIP_DEFLATED)
+              for f in sorted((work/"OEBPS").rglob("*")):
+                  if f.is_file(): z.write(f,f.relative_to(work).as_posix(),compress_type=ZIP_DEFLATED)
+
+          print("EPUB rebuilt:", out, out.stat().st_size)
+          PY
+
+      - name: Validate archive
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          p=Path("assets/KOD_ZCI.epub")
+          with ZipFile(p) as z:
+              names=z.namelist()
+              assert names[0]=="mimetype"
+              assert z.read("mimetype")==b"application/epub+zip"
+              for n in ["META-INF/container.xml","OEBPS/content.opf","OEBPS/nav.xhtml","OEBPS/cover.xhtml","OEBPS/content.xhtml","OEBPS/style.css","OEBPS/images/cover.png"]:
+                  assert n in names, n
+          print("EPUB structural validation: OK")
+          PY
+
+      - name: Commit EPUB
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/KOD_ZCI.epub
+          git diff --cached --quiet && exit 0
+          git commit -m "Przebuduj EPUB książki z DOCX"
+          git push
