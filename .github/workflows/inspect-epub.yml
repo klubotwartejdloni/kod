@@ -1,0 +1,30 @@
+name: Inspect EPUB
+on:
+  push:
+    paths:
+      - '.github/workflows/inspect-epub.yml'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect EPUB
+        run: |
+          python - <<'PY'
+          import zipfile
+          import re
+          z=zipfile.ZipFile('assets/KOD_ZCI.epub')
+          print('FILES:')
+          for n in z.namelist(): print(n)
+          opf_name=next(n for n in z.namelist() if n.lower().endswith('.opf'))
+          opf=z.read(opf_name).decode('utf-8')
+          print('--- OPF ---')
+          print(opf)
+          print('--- COVER CHECK ---')
+          print('cover-image property:', 'properties="cover-image"' in opf)
+          print('cover metadata:', bool(re.search(r'<meta[^>]+(?:name=["\']cover["\']|property=["\']cover-image["\'])',opf)))
+          print('cover.xhtml present:', any('cover' in n.lower() and n.lower().endswith(('.xhtml','.html')) for n in z.namelist()))
+          print('cover PNG present:', any(n.lower().endswith('.png') and 'kod_zci_okladka' in n.lower() for n in z.namelist()))
+          print('mimetype first:', z.namelist()[0]=='mimetype')
+          print('mimetype:', z.read('mimetype'))
+          PY
