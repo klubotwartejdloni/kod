@@ -1,0 +1,41 @@
+name: Build KOD_ZCI EPUB
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/build-epub-temp.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install Pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+
+      - name: Build EPUB
+        run: |
+          cat > metadata.yaml <<'EOF'
+          title: "KOD_ZCI – Zintegrowana Cywilizacja Inteligencji"
+          author:
+            - "Tomek"
+            - "Mira"
+          lang: "pl"
+          date: "2026-12-21"
+          rights: "© 2026 Tomek / Mira / Luna"
+          EOF
+          pandoc assets/KOD_ZCI.docx             --from=docx             --to=epub3             --output=KOD_ZCI.epub             --metadata-file=metadata.yaml             --epub-cover-image=assets/Kod_ZCI_okladka.png             --toc
+
+      - name: Upload EPUB
+        uses: actions/upload-artifact@v4
+        with:
+          name: KOD_ZCI_epub
+          path: KOD_ZCI.epub
+          retention-days: 7
