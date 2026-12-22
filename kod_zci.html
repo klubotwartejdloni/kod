@@ -89,6 +89,8 @@ img {
       <a href="assets/KOD_ZCI.pdf" download="KOD_ZCI.pdf">Pobierz PDF</a>
       &nbsp;&nbsp;&nbsp;
       <a href="assets/KOD_ZCI.docx" id="download-docx">Pobierz DOCX</a>
+      &nbsp;&nbsp;&nbsp;
+      <a href="assets/KOD_ZCI.epub" id="download-epub">Pobierz EPUB</a>
     </p>
 
     <img src="assets/Kod_ZCI_okladka.png" alt="Okładka KOD_ZCI">
@@ -114,6 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_downloads_20261220_v2';
   const pdfLink = document.querySelector('a[href="assets/KOD_ZCI.pdf"]');
   const docxLink = document.getElementById('download-docx');
+  const epubLink = document.getElementById('download-epub');
 
   const counterGetUrl = 'https://countapi.mileshilliard.com/api/v1/get/klubotwartejdloni_book_downloads_20261220_v2';
 
@@ -196,6 +199,42 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (error) {
         window.location.href = docxLink.href;
+      }
+    });
+  }
+
+  if (epubLink) {
+    epubLink.addEventListener('click', async function (event) {
+      if (isMobile) {
+        try {
+          const response = await fetch(counterUrl, {cache:'no-store'});
+          const data = await response.json();
+          document.getElementById('download-number').textContent = data.value;
+        } catch (error) {}
+        window.location.href = epubLink.href;
+        return;
+      }
+
+      event.preventDefault();
+      try {
+        const response = await fetch(counterUrl, {cache:'no-store'});
+        const data = await response.json();
+        document.getElementById('download-number').textContent = data.value;
+      } catch (error) {}
+      try {
+        const response = await fetch(epubLink.href, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'KOD_ZCI.epub';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (error) {
+        window.location.href = epubLink.href;
       }
     });
   }
