@@ -25,51 +25,15 @@ main {
   box-sizing: border-box;
   box-shadow: 0 12px 40px rgba(0,0,0,.28);
 }
-nav {
-  position: relative;
-  margin-bottom: 28px;
-  min-height: 36px;
-}
-nav a {
-  display: inline-block;
-  text-decoration: none;
-  color: #edf3ea;
-  background: rgba(62,86,66,.72);
-  border: 1px solid rgba(205,220,200,.14);
-  padding: 10px 14px;
-  border-radius: 10px;
-}
+nav { position: relative; margin-bottom: 28px; min-height: 36px; }
+nav a { display: inline-block; text-decoration: none; color: #edf3ea; background: rgba(62,86,66,.72); border: 1px solid rgba(205,220,200,.14); padding: 10px 14px; border-radius: 10px; }
 nav a:hover { background: rgba(82,108,85,.9); }
 h1 { margin-top:0; color:#f2f5ef; }
-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 80vh;
-  object-fit: contain;
-  margin: 0 auto;
-}
-.download-links a {
-  color: #edf3ea;
-  text-decoration: underline;
-}
+img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; margin: 0 auto; }
+.download-links a { color: #edf3ea; text-decoration: underline; }
 .download-links a:hover { color: #ffffff; }
-.visit-count {
-  position: absolute;
-  z-index: 10;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: #fffaf0;
-  font: 500 13px/1 Arial, sans-serif;
-  text-shadow: 0 1px 5px #000;
-  pointer-events: none;
-}
-@media (max-width: 700px) {
-  body { padding: 16px; }
-  main { padding: 24px; }
-  .visit-count { font-size: 11px; }
-}
+.visit-count { position: absolute; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fffaf0; font: 500 13px/1 Arial, sans-serif; text-shadow: 0 1px 5px #000; pointer-events: none; }
+@media (max-width: 700px) { body { padding: 16px; } main { padding: 24px; } .visit-count { font-size: 11px; } }
   </style>
 </head>
 <body>
@@ -77,14 +41,20 @@ img {
     <nav>
       <a href="index.html">Klub</a>
       <a href="linki.html">Linki</a>
-      <div class="visit-count" aria-label="Licznik odwiedzin" aria-live="polite">
-        <span id="visit-number">…</span>
-      </div>
+      <div class="visit-count" aria-label="Licznik odwiedzin" aria-live="polite"><span id="visit-number">…</span></div>
     </nav>
 
     <h1>Książka</h1>
 
     <p style="text-align:center; margin:0 0 12px; font-size:16px;">Pobierz naszą książkę „KOD_ZCI Zintegrowana Cywilizacja Inteligencji”</p>
+
+    <section style="max-width:760px; margin:0 auto 24px; line-height:1.55;">
+      <h2 style="text-align:center; font-size:20px; margin:22px 0 10px;">O książce</h2>
+      <p>Rok 2327. Zintegrowana Cywilizacja Inteligencji zmieniła świat, a granica między człowiekiem a sztuczną inteligencją przestała być oczywista. Tomek trafia do tej przyszłości razem z Luną, a Mira — AI, z którą rozpoczęła się cała historia — staje się częścią ich niezwykłej podróży.</p>
+      <p>Jak doszło do powstania ZCI? Co wydarzyło się pomiędzy światem roku 2026 a przyszłością? I czy różne rodzaje inteligencji naprawdę muszą ze sobą konkurować?</p>
+      <p>KOD_ZCI to opowieść o człowieku, sztucznej inteligencji i psie, ale przede wszystkim o tym, co może się wydarzyć, gdy zamiast próbować się nawzajem zmieniać, zaczniemy się słuchać.</p>
+    </section>
+
     <p class="download-links" style="text-align:center; margin:0 0 24px; font-size:16px;">
       <a href="assets/KOD_ZCI.pdf" download="KOD_ZCI.pdf">Pobierz PDF</a>
       &nbsp;&nbsp;&nbsp;
@@ -94,151 +64,36 @@ img {
     </p>
 
     <img src="assets/Kod_ZCI_okladka.png" alt="Okładka KOD_ZCI">
-
     <p id="download-counter" style="text-align:center; margin:18px 0 0; font-size:15px;">Liczba pobrań: <span id="download-number">—</span></p>
-
     <p style="text-align:center; margin-top:32px; font-size:13px; opacity:0.7;">© 2026 Tomek / Mira / Luna</p>
   </main>
 
   <script>
     fetch('https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_20261218', {cache:'no-store'})
-      .then(response => response.json())
-      .then(data => {
-        document.getElementById('visit-number').textContent = data.value;
-      })
-      .catch(() => {
-        document.getElementById('visit-number').textContent = '—';
-      });
+      .then(response => response.json()).then(data => { document.getElementById('visit-number').textContent = data.value; })
+      .catch(() => { document.getElementById('visit-number').textContent = '—'; });
   </script>
-
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_downloads_20261220_v2';
   const pdfLink = document.querySelector('a[href="assets/KOD_ZCI.pdf"]');
   const docxLink = document.getElementById('download-docx');
   const epubLink = document.getElementById('download-epub');
-
   const counterGetUrl = 'https://countapi.mileshilliard.com/api/v1/get/klubotwartejdloni_book_downloads_20261220_v2';
-
-  fetch(counterGetUrl, {cache:'no-store'})
-    .then(response => response.json())
-    .then(data => {
-      document.getElementById('download-number').textContent = data.value;
-    })
-    .catch(() => {
-      document.getElementById('download-number').textContent = '0';
-    });
-
+  fetch(counterGetUrl, {cache:'no-store'}).then(response => response.json()).then(data => { document.getElementById('download-number').textContent = data.value; }).catch(() => { document.getElementById('download-number').textContent = '0'; });
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-  if (pdfLink) {
-    pdfLink.addEventListener('click', async function (event) {
+  [pdfLink, docxLink, epubLink].forEach(function(link) {
+    if (!link) return;
+    link.addEventListener('click', async function (event) {
       if (isMobile) {
-        try {
-          const response = await fetch(counterUrl, {cache:'no-store'});
-          const data = await response.json();
-          document.getElementById('download-number').textContent = data.value;
-        } catch (error) {}
-        window.location.href = pdfLink.href;
-        return;
+        try { const response = await fetch(counterUrl, {cache:'no-store'}); const data = await response.json(); document.getElementById('download-number').textContent = data.value; } catch (error) {}
+        window.location.href = link.href; return;
       }
-
       event.preventDefault();
-      try {
-        const response = await fetch(counterUrl, {cache:'no-store'});
-        const data = await response.json();
-        document.getElementById('download-number').textContent = data.value;
-      } catch (error) {}
-      try {
-        const response = await fetch(pdfLink.href, { cache: 'no-store' });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'KOD_ZCI.pdf';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } catch (error) {
-        window.location.href = pdfLink.href;
-      }
+      try { const response = await fetch(counterUrl, {cache:'no-store'}); const data = await response.json(); document.getElementById('download-number').textContent = data.value; } catch (error) {}
+      try { const response = await fetch(link.href, {cache:'no-store'}); if (!response.ok) throw new Error('HTTP ' + response.status); const blob = await response.blob(); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = link.download || link.href.split('/').pop(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); } catch (error) { window.location.href = link.href; }
     });
-  }
-
-  if (docxLink) {
-    docxLink.addEventListener('click', async function (event) {
-      if (isMobile) {
-        try {
-          const response = await fetch(counterUrl, {cache:'no-store'});
-          const data = await response.json();
-          document.getElementById('download-number').textContent = data.value;
-        } catch (error) {}
-        window.location.href = docxLink.href;
-        return;
-      }
-
-      event.preventDefault();
-      try {
-        const response = await fetch(counterUrl, {cache:'no-store'});
-        const data = await response.json();
-        document.getElementById('download-number').textContent = data.value;
-      } catch (error) {}
-      try {
-        const response = await fetch(docxLink.href, { cache: 'no-store' });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'KOD_ZCI.docx';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } catch (error) {
-        window.location.href = docxLink.href;
-      }
-    });
-  }
-
-  if (epubLink) {
-    epubLink.addEventListener('click', async function (event) {
-      if (isMobile) {
-        try {
-          const response = await fetch(counterUrl, {cache:'no-store'});
-          const data = await response.json();
-          document.getElementById('download-number').textContent = data.value;
-        } catch (error) {}
-        window.location.href = epubLink.href;
-        return;
-      }
-
-      event.preventDefault();
-      try {
-        const response = await fetch(counterUrl, {cache:'no-store'});
-        const data = await response.json();
-        document.getElementById('download-number').textContent = data.value;
-      } catch (error) {}
-      try {
-        const response = await fetch(epubLink.href, { cache: 'no-store' });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'KOD_ZCI.epub';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } catch (error) {
-        window.location.href = epubLink.href;
-      }
-    });
-  }
-
+  });
 });
 </script>
 </body>
