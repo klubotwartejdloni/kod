@@ -3,22 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test BootForm – kopia</title>
+<title>Test formularza – Klub Otwartej Dłoni</title>
 <style>
-body{font-family:Arial,sans-serif;background:#16221a;color:#edf3ea;padding:32px}
-main{max-width:700px;margin:auto;background:#25372a;padding:30px;border-radius:18px}
-input,textarea{width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px;border-radius:10px;border:1px solid #71806f;background:#101811;color:#edf3ea}
-button{padding:11px 18px;border-radius:10px;border:0;cursor:pointer}
+body{font-family:Arial,sans-serif;background:#16221a;color:#edf3ea;padding:32px}main{max-width:700px;margin:auto;background:#25372a;padding:30px;border-radius:18px}input,textarea{width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px;border-radius:10px;border:1px solid #71806f;background:#101811;color:#edf3ea}button{padding:11px 18px;border-radius:10px;border:0;cursor:pointer}
 </style>
 </head>
 <body><main>
-<h1>Test BootForm</h1>
+<h1>Test formularza</h1>
 <p>To jest wyłącznie kopia testowa. Produkcyjny <strong>kontakt.html</strong> nie jest zmieniany.</p>
-<form action="https://f.bootform.com/4869c590-66c5-46a8-8c28-75119b98f179" method="POST">
+<form action="https://f.bootform.com/7b3b0b0c-6e9a-4f2e-9f7b-8c4c6b7d2a11" method="POST">
 <input type="text" name="honeypot" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label>Imię</label><input name="name" required>
-<label>E-mail</label><input name="email" type="email" required>
-<label>Wiadomość</label><textarea name="message" rows="7" required></textarea>
+<label for="name">Imię</label><input id="name" name="name" required>
+<label for="email">E-mail</label><input id="email" name="email" type="email" required>
+<label for="message">Wiadomość</label><textarea id="message" name="message" rows="7" required></textarea>
 <button type="submit">Wyślij test</button>
 </form>
 </main></body></html>
