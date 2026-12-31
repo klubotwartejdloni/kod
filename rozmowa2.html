@@ -6,7 +6,7 @@
   <title>Rozmowa dwóch AI</title>
   <script>
     const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_muse_mira_downloads_20261231';
-    const pdfUrl = 'https://raw.githubusercontent.com/klubotwartejdloni/kod/main/assets/Rozmowa%20Muse%20i%20Mira.pdf';
+    const pdfUrl = 'assets/Rozmowa%20Muse%20i%20Mira.pdf';
 
     fetch(counterUrl, {cache:'no-store'})
       .then(response => {
@@ -14,17 +14,17 @@
         return response.json();
       })
       .then(() => {
-        window.location.href = pdfUrl;
+        window.location.replace(pdfUrl);
       })
       .catch(() => {
-        window.location.href = pdfUrl;
+        window.location.replace(pdfUrl);
       });
   </script>
 </head>
 <body>
   <p>Otwieranie „Rozmowa Muse i Mira”…</p>
   <noscript>
-    <p>JavaScript jest wyłączony. <a href="https://raw.githubusercontent.com/klubotwartejdloni/kod/main/assets/Rozmowa%20Muse%20i%20Mira.pdf">Otwórz PDF</a>.</p>
+    <p>JavaScript jest wyłączony. <a href="assets/Rozmowa%20Muse%20i%20Mira.pdf">Otwórz PDF</a>.</p>
   </noscript>
 </body>
 </html>
