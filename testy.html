@@ -77,6 +77,49 @@
       color: white;
     }
 
+
+    .nowy-zegar-analogowy {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 18px auto 10px;
+      border: 3px solid white;
+      border-radius: 50%;
+      box-sizing: border-box;
+    }
+    .nowy-zegar-analogowy .cyfra {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: 0 0;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      font-weight: bold;
+      color: white;
+    }
+    .nowa-wskazowka {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      width: 3px;
+      border-radius: 3px;
+      background: white;
+      transform-origin: 50% 100%;
+    }
+    .nowa-godzina { height: 42px; }
+    .nowa-minuta { height: 60px; }
+    .nowa-sekunda { height: 68px; width: 1px; }
+    .nowy-srodek {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      margin: -4.5px 0 0 -4.5px;
+      border-radius: 50%;
+      background: white;
+    }
+
     .opis-zegara {
       text-align: center;
       margin: 55px auto 30px;
@@ -95,6 +138,26 @@
     <p class="opis-zegara">Stary zegar analogowy - odtworzenie oryginalnego skryptu.</p>
 
     <div id="cyfrowy-zegar" class="cyfrowy-zegar" aria-label="Zegar cyfrowy"></div>
+
+    
+    <div id="nowy-zegar-analogowy" class="nowy-zegar-analogowy" aria-label="Analogowy zegar">
+      <span class="cyfra" style="transform: rotate(0deg) translate(78px) rotate(0deg);">12</span>
+      <span class="cyfra" style="transform: rotate(30deg) translate(78px) rotate(-30deg);">1</span>
+      <span class="cyfra" style="transform: rotate(60deg) translate(78px) rotate(-60deg);">2</span>
+      <span class="cyfra" style="transform: rotate(90deg) translate(78px) rotate(-90deg);">3</span>
+      <span class="cyfra" style="transform: rotate(120deg) translate(78px) rotate(-120deg);">4</span>
+      <span class="cyfra" style="transform: rotate(150deg) translate(78px) rotate(-150deg);">5</span>
+      <span class="cyfra" style="transform: rotate(180deg) translate(78px) rotate(-180deg);">6</span>
+      <span class="cyfra" style="transform: rotate(210deg) translate(78px) rotate(-210deg);">7</span>
+      <span class="cyfra" style="transform: rotate(240deg) translate(78px) rotate(-240deg);">8</span>
+      <span class="cyfra" style="transform: rotate(270deg) translate(78px) rotate(-270deg);">9</span>
+      <span class="cyfra" style="transform: rotate(300deg) translate(78px) rotate(-300deg);">10</span>
+      <span class="cyfra" style="transform: rotate(330deg) translate(78px) rotate(-330deg);">11</span>
+      <span id="nowa-godzina" class="nowa-wskazowka nowa-godzina"></span>
+      <span id="nowa-minuta" class="nowa-wskazowka nowa-minuta"></span>
+      <span id="nowa-sekunda" class="nowa-wskazowka nowa-sekunda"></span>
+      <span class="nowy-srodek"></span>
+    </div>
 
     <div id="stary-zegar" aria-hidden="true"></div>
 
@@ -269,6 +332,25 @@
 
       AktualizujZegarCyfrowy();
       setInterval(AktualizujZegarCyfrowy, 1000);
+
+
+      function AktualizujNowyZegarAnalogowy() {
+        const teraz = new Date();
+        const sekundy = teraz.getSeconds() + teraz.getMilliseconds() / 1000;
+        const minuty = teraz.getMinutes() + sekundy / 60;
+        const godziny = (teraz.getHours() % 12) + minuty / 60;
+
+        document.getElementById("nowa-sekunda").style.transform =
+          "rotate(" + (sekundy * 6) + "deg)";
+        document.getElementById("nowa-minuta").style.transform =
+          "rotate(" + (minuty * 6) + "deg)";
+        document.getElementById("nowa-godzina").style.transform =
+          "rotate(" + (godziny * 30) + "deg)";
+      }
+
+      AktualizujNowyZegarAnalogowy();
+      setInterval(AktualizujNowyZegarAnalogowy, 50);
+
     </script>
 
     <p style="text-align:center; margin-top:32px; font-size:13px; opacity:0.7;">© 2026 Tomek / Mira / Luna</p>
