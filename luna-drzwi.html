@@ -100,7 +100,7 @@ więcej możesz osiągnąć korzystając z pomocy tej siły</div>
           second: '2-digit'
         });
         document.getElementById('zegar').textContent =
-          data.charAt(0).toUpperCase() + data.slice(1) + ' r. Godzina ' + godzina;
+          'Jest ' + data + ' r. ' + godzina;
       }
       aktualizujZegar();
       setInterval(aktualizujZegar, 1000);
