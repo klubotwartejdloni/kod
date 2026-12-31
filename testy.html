@@ -39,8 +39,6 @@
     nav a:hover { background: rgba(82,108,85,.9); }
     h1 { margin-top: 0; color: #f2f5ef; }
 
-    /* Oryginalny wygląd starego zegara: 12 cyfr, litery wskazówek
-       i każda litera daty są niezależnymi, animowanymi elementami. */
     #stary-zegar {
       position: fixed;
       inset: 0;
@@ -83,29 +81,11 @@
 
     <h1>Testy techniczne</h1>
 
-    <p class="opis-zegara">Stary zegar — odtworzenie oryginalnego skryptu.</p>
+    <p class="opis-zegara">Stary zegar analogowy - odtworzenie oryginalnego skryptu.</p>
 
     <div id="stary-zegar" aria-hidden="true"></div>
 
     <script>
-      /*
-       * To jest współczesna wersja tego konkretnego starego skryptu,
-       * który Tomek wkleił powyżej.
-       *
-       * Nie rysujemy nowego zegarka. Zachowujemy jego mechanikę:
-       * - Face = 1 2 3 ... 12
-       * - H = ...
-       * - M = ....
-       * - S = .....
-       * - data jako osobne litery
-       * - ClockHeight/Width = 40
-       * - ClockFromMouseX = 100
-       * - speed = 0.6
-       * - step = 0.06
-       * - Delay() co 20 ms
-       * - każdy element ma własne współrzędne i własne opóźnienie.
-       */
-
       const d = ["Niedziela","Poniedzialek","Wtorek","Środa","Czwartek","Piątek","Sobota"];
       const m = ["Styczen","Luty","Marzec","Kwiecien","Maj","Czerwiec","Lipiec","Sierpien","Wrzesien","Pazdziernik","Listopad","Grudzien"];
 
