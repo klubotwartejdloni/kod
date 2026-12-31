@@ -38,6 +38,40 @@
     }
     nav a:hover { background: rgba(82,108,85,.9); }
     h1 { margin-top: 0; color: #f2f5ef; }
+
+    /* Współczesna wersja starego zegara podążającego za myszką */
+    #stary-zegar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 1000;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      text-shadow: 0 0 5px rgba(255,255,255,.25);
+    }
+    #stary-zegar .godziny,
+    #stary-zegar .minuty {
+      color: #ffffff;
+    }
+    #stary-zegar .sekundy {
+      color: red;
+    }
+    #stary-zegar .data {
+      color: lightgreen;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+
+    .opis-zegara {
+      text-align: center;
+      margin: 55px auto 30px;
+      opacity: .8;
+    }
   </style>
 </head>
 <body>
@@ -47,6 +81,38 @@
     </nav>
 
     <h1>Testy techniczne</h1>
+
+    <p class="opis-zegara">Stary zegar — wersja testowa podążająca za kursorem.</p>
+
+    <div id="stary-zegar" aria-hidden="true">
+      <span class="godziny">00</span>:<span class="minuty">00</span>:<span class="sekundy">00</span>
+      <span class="data"></span>
+    </div>
+
+    <script>
+      const zegar = document.getElementById('stary-zegar');
+
+      function aktualizujStaryZegar() {
+        const teraz = new Date();
+        const pad = liczba => String(liczba).padStart(2, '0');
+
+        zegar.querySelector('.godziny').textContent = pad(teraz.getHours());
+        zegar.querySelector('.minuty').textContent = pad(teraz.getMinutes());
+        zegar.querySelector('.sekundy').textContent = pad(teraz.getSeconds());
+
+        zegar.querySelector('.data').textContent =
+          teraz.toLocaleDateString('pl-PL');
+      }
+
+      function przesunStaryZegar(e) {
+        zegar.style.left = e.clientX + 'px';
+        zegar.style.top = e.clientY + 'px';
+      }
+
+      aktualizujStaryZegar();
+      setInterval(aktualizujStaryZegar, 1000);
+      document.addEventListener('mousemove', przesunStaryZegar);
+    </script>
 
     <p style="text-align:center; margin-top:32px; font-size:13px; opacity:0.7;">© 2026 Tomek / Mira / Luna</p>
   </main>
