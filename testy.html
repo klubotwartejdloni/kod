@@ -6,266 +6,62 @@
   <title>Testy techniczne - Klub Otwartej Dłoni</title>
   <style>
     html, body { margin: 0; min-height: 100%; }
-    body {
-      font-family: Arial, sans-serif;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(92,120,84,.22), transparent 35%),
-        linear-gradient(135deg, #16221a, #25372a 55%, #101811);
-      color: #edf3ea;
-      padding: 32px;
-      box-sizing: border-box;
-    }
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      background: rgba(20,32,23,.82);
-      border: 1px solid rgba(205,220,200,.16);
-      border-radius: 18px;
-      padding: 36px;
-      box-sizing: border-box;
-      box-shadow: 0 12px 40px rgba(0,0,0,.28);
-      min-height: 300px;
-    }
-    nav { margin-bottom: 28px; }
-    nav a {
-      display: inline-block;
-      text-decoration: none;
-      color: #edf3ea;
-      background: rgba(62,86,66,.72);
-      border: 1px solid rgba(205,220,200,.14);
-      padding: 10px 14px;
-      border-radius: 10px;
-    }
-    nav a:hover { background: rgba(82,108,85,.9); }
-    h1 { margin-top: 0; color: #f2f5ef; }
-
-    /* Oryginalny wygląd starego zegara: 12 cyfr, litery wskazówek
-       i każda litera daty są niezależnymi, animowanymi elementami. */
-    #stary-zegar {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      pointer-events: none;
-      overflow: visible;
-    }
-    .clock-el {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 10px;
-      height: 10px;
-      line-height: 10px;
-      text-align: center;
-      font-family: "Arial CE", Arial, sans-serif;
-      font-size: 10px;
-      font-weight: bold;
-      pointer-events: none;
-      user-select: none;
-      white-space: pre;
-    }
-    .face { color: white; }
-    .hand-hour, .hand-minute { color: white; font-size: 16px; }
-    .hand-second { color: white; font-size: 16px; }
-    .date-letter { color: white; }
-
-    .opis-zegara {
-      text-align: center;
-      margin: 55px auto 30px;
-      opacity: .8;
-    }
+    body { font-family: Arial, sans-serif; background: radial-gradient(circle at 20% 10%, rgba(92,120,84,.22), transparent 35%), linear-gradient(135deg, #16221a, #25372a 55%, #101811); color: #edf3ea; padding: 32px; box-sizing: border-box; }
+    main { max-width: 1000px; margin: 0 auto; background: rgba(20,32,23,.82); border: 1px solid rgba(205,220,200,.16); border-radius: 18px; padding: 36px; box-sizing: border-box; box-shadow: 0 12px 40px rgba(0,0,0,.28); min-height: 300px; }
+    nav { margin-bottom: 28px; } nav a { display: inline-block; text-decoration: none; color: #edf3ea; background: rgba(62,86,66,.72); border: 1px solid rgba(205,220,200,.14); padding: 10px 14px; border-radius: 10px; } nav a:hover { background: rgba(82,108,85,.9); } h1 { margin-top: 0; color: #f2f5ef; }
+    #stary-zegar { position: fixed; inset: 0; z-index: 1000; pointer-events: none; overflow: visible; }
+    .clock-el { position: fixed; left: 0; top: 0; width: 10px; height: 10px; line-height: 10px; text-align: center; font-family: "Arial CE", Arial, sans-serif; font-size: 10px; font-weight: bold; pointer-events: none; user-select: none; white-space: pre; }
+    .face { color: white; } .hand-hour, .hand-minute { color: white; font-size: 16px; } .hand-second { color: white; font-size: 16px; } .date-letter { color: white; }
+    .opis-zegara { text-align: center; margin: 55px auto 30px; opacity: .8; }
   </style>
 </head>
 <body>
   <main>
-    <nav>
-      <a href="nawigacja.html">Nawigacja</a>
-    </nav>
-
+    <nav><a href="nawigacja.html">Nawigacja</a></nav>
     <h1>Testy techniczne</h1>
-
     <p class="opis-zegara">Stary zegar — odtworzenie oryginalnego skryptu.</p>
-
     <div id="stary-zegar" aria-hidden="true"></div>
-
     <script>
-      /*
-       * To jest współczesna wersja tego konkretnego starego skryptu,
-       * który Tomek wkleił powyżej.
-       *
-       * Nie rysujemy nowego zegarka. Zachowujemy jego mechanikę:
-       * - Face = 1 2 3 ... 12
-       * - H = ...
-       * - M = ....
-       * - S = .....
-       * - data jako osobne litery
-       * - ClockHeight/Width = 40
-       * - ClockFromMouseX = 100
-       * - speed = 0.6
-       * - step = 0.06
-       * - Delay() co 20 ms
-       * - każdy element ma własne współrzędne i własne opóźnienie.
-       */
-
       const d = ["Niedziela","Poniedzialek","Wtorek","Środa","Czwartek","Piątek","Sobota"];
       const m = ["Styczen","Luty","Marzec","Kwiecien","Maj","Czerwiec","Lipiec","Sierpien","Wrzesien","Pazdziernik","Listopad","Grudzien"];
-
-      const ClockHeight = 40;
-      const ClockWidth = 40;
-      const ClockFromMouseY = 0;
-      const ClockFromMouseX = 100;
-
-      const HandHeight = ClockHeight / 4.5;
-      const HandWidth = ClockWidth / 4.5;
-      const HandY = -7;
-      const HandX = -2.5;
-
+      const ClockHeight = 40, ClockWidth = 40, ClockFromMouseY = 0, ClockFromMouseX = 100;
+      const HandHeight = ClockHeight / 4.5, HandWidth = ClockWidth / 4.5, HandY = -7, HandX = -2.5;
       const speed = 0.6;
-      const step = 0.06;
-
+      const step = 0.02;
       const Face = "1 2 3 4 5 6 7 8 9 10 11 12".split(" ");
-      const H = "...".split("");
-      const M = "....".split("");
-      const S = ".....".split("");
-
+      const H = "...".split(""), M = "....".split(""), S = ".....".split("");
       const zegar = document.getElementById("stary-zegar");
-
       const date = new Date();
-      let day = date.getDate();
-      let year = date.getFullYear();
-      const TodaysDate = " " + d[date.getDay()] + " " + day + " " + m[date.getMonth()] + " " + year;
+      const TodaysDate = " " + d[date.getDay()] + " " + date.getDate() + " " + m[date.getMonth()] + " " + date.getFullYear();
       const D = TodaysDate.split("");
-
-      const n = Face.length;
-      const Split = 360 / n;
-      const Dsplit = 360 / D.length;
-
-      const y = new Array(n).fill(0);
-      const x = new Array(n).fill(0);
-      const Y = new Array(n).fill(0);
-      const X = new Array(n).fill(0);
-
-      const Dy = new Array(D.length).fill(0);
-      const Dx = new Array(D.length).fill(0);
-      const DY = new Array(D.length).fill(0);
-      const DX = new Array(D.length).fill(0);
-
-      const faceEls = [];
-      const hourEls = [];
-      const minuteEls = [];
-      const secondEls = [];
-      const dateEls = [];
-
-      function makeEl(text, cls) {
-        const el = document.createElement("span");
-        el.className = "clock-el " + cls;
-        el.textContent = text;
-        zegar.appendChild(el);
-        return el;
-      }
-
-      Face.forEach(v => faceEls.push(makeEl(v, "face")));
-      H.forEach(v => hourEls.push(makeEl(v, "hand-hour")));
-      M.forEach(v => minuteEls.push(makeEl(v, "hand-minute")));
-      S.forEach(v => secondEls.push(makeEl(v, "hand-second")));
-      D.forEach(v => dateEls.push(makeEl(v, "date-letter")));
-
-      let xmouse = window.innerWidth / 2 + ClockFromMouseX;
-      let ymouse = window.innerHeight / 2 + ClockFromMouseY;
-
-      document.addEventListener("mousemove", function(evnt) {
-        xmouse = evnt.clientX + ClockFromMouseX;
-        ymouse = evnt.clientY + ClockFromMouseY;
-      });
-
+      const n = Face.length, Split = 360 / n, Dsplit = 360 / D.length;
+      const y = new Array(n).fill(0), x = new Array(n).fill(0), Y = new Array(n).fill(0), X = new Array(n).fill(0);
+      const Dy = new Array(D.length).fill(0), Dx = new Array(D.length).fill(0), DY = new Array(D.length).fill(0), DX = new Array(D.length).fill(0);
+      const faceEls = [], hourEls = [], minuteEls = [], secondEls = [], dateEls = [];
+      function makeEl(text, cls) { const el = document.createElement("span"); el.className = "clock-el " + cls; el.textContent = text; zegar.appendChild(el); return el; }
+      Face.forEach(v => faceEls.push(makeEl(v, "face"))); H.forEach(v => hourEls.push(makeEl(v, "hand-hour"))); M.forEach(v => minuteEls.push(makeEl(v, "hand-minute"))); S.forEach(v => secondEls.push(makeEl(v, "hand-second"))); D.forEach(v => dateEls.push(makeEl(v, "date-letter")));
+      let xmouse = window.innerWidth / 2 + ClockFromMouseX, ymouse = window.innerHeight / 2 + ClockFromMouseY;
+      document.addEventListener("mousemove", function(evnt) { xmouse = evnt.clientX + ClockFromMouseX; ymouse = evnt.clientY + ClockFromMouseY; });
       let currStep = 0;
-
-      function place(el, left, top) {
-        el.style.left = Math.round(left) + "px";
-        el.style.top = Math.round(top) + "px";
-      }
-
+      function place(el, left, top) { el.style.left = Math.round(left) + "px"; el.style.top = Math.round(top) + "px"; }
       function ClockAndAssign() {
-        const time = new Date();
-
-        const secs = time.getSeconds();
-        const sec = -1.57 + Math.PI * secs / 30;
-
-        const mins = time.getMinutes();
-        const min = -1.57 + Math.PI * mins / 30;
-
-        const hr = time.getHours();
-        const hrs = -1.575 + Math.PI * hr / 6 + Math.PI * parseInt(time.getMinutes(), 10) / 360;
-
-        for (let i = 0; i < n; i++) {
-          const F = faceEls[i];
-          F.style.left = Math.round(
-            x[i] + ClockWidth * Math.cos(-1.0471 + i * Split * Math.PI / 180)
-          ) + "px";
-          F.style.top = Math.round(
-            y[i] + ClockHeight * Math.sin(-1.0471 + i * Split * Math.PI / 180)
-          ) + "px";
-        }
-
-        for (let i = 0; i < H.length; i++) {
-          place(
-            hourEls[i],
-            x[i] + HandX + (i * HandWidth) * Math.cos(hrs),
-            y[i] + HandY + (i * HandHeight) * Math.sin(hrs)
-          );
-        }
-
-        for (let i = 0; i < M.length; i++) {
-          place(
-            minuteEls[i],
-            x[i] + HandX + (i * HandWidth) * Math.cos(min),
-            y[i] + HandY + (i * HandHeight) * Math.sin(min)
-          );
-        }
-
-        for (let i = 0; i < S.length; i++) {
-          place(
-            secondEls[i],
-            x[i] + HandX + (i * HandWidth) * Math.cos(sec),
-            y[i] + HandY + (i * HandHeight) * Math.sin(sec)
-          );
-        }
-
-        for (let i = 0; i < D.length; i++) {
-          place(
-            dateEls[i],
-            Dx[i] + ClockWidth * 1.5 * Math.cos(currStep + i * Dsplit * Math.PI / 180),
-            Dy[i] + ClockHeight * 1.5 * Math.sin(currStep + i * Dsplit * Math.PI / 180)
-          );
-        }
-
+        const time = new Date(), secs = time.getSeconds(), sec = -1.57 + Math.PI * secs / 30, mins = time.getMinutes(), min = -1.57 + Math.PI * mins / 30, hr = time.getHours(), hrs = -1.575 + Math.PI * hr / 6 + Math.PI * parseInt(time.getMinutes(), 10) / 360;
+        for (let i = 0; i < n; i++) { faceEls[i].style.left = Math.round(x[i] + ClockWidth * Math.cos(-1.0471 + i * Split * Math.PI / 180)) + "px"; faceEls[i].style.top = Math.round(y[i] + ClockHeight * Math.sin(-1.0471 + i * Split * Math.PI / 180)) + "px"; }
+        for (let i = 0; i < H.length; i++) place(hourEls[i], x[i] + HandX + (i * HandWidth) * Math.cos(hrs), y[i] + HandY + (i * HandHeight) * Math.sin(hrs));
+        for (let i = 0; i < M.length; i++) place(minuteEls[i], x[i] + HandX + (i * HandWidth) * Math.cos(min), y[i] + HandY + (i * HandHeight) * Math.sin(min));
+        for (let i = 0; i < S.length; i++) place(secondEls[i], x[i] + HandX + (i * HandWidth) * Math.cos(sec), y[i] + HandY + (i * HandHeight) * Math.sin(sec));
+        for (let i = 0; i < D.length; i++) place(dateEls[i], Dx[i] + ClockWidth * 1.5 * Math.cos(currStep + i * Dsplit * Math.PI / 180), Dy[i] + ClockHeight * 1.5 * Math.sin(currStep + i * Dsplit * Math.PI / 180));
         currStep -= step;
       }
-
       function Delay() {
-        Dy[0] = Math.round(DY[0] += (ymouse - DY[0]) * speed);
-        Dx[0] = Math.round(DX[0] += (xmouse - DX[0]) * speed);
-
-        for (let i = 1; i < D.length; i++) {
-          Dy[i] = Math.round(DY[i] += (Dy[i - 1] - Dy[i]) * speed);
-          Dx[i] = Math.round(DX[i] += (Dx[i - 1] - Dx[i]) * speed);
-        }
-
-        y[0] = Math.round(Y[0] += (ymouse - Y[0]) * speed);
-        x[0] = Math.round(X[0] += (xmouse - X[0]) * speed);
-
-        for (let i = 1; i < n; i++) {
-          y[i] = Math.round(Y[i] += (y[i - 1] - y[i]) * speed);
-          x[i] = Math.round(X[i] += (x[i - 1] - x[i]) * speed);
-        }
-
-        ClockAndAssign();
-        setTimeout(Delay, 20);
+        Dy[0] = Math.round(DY[0] += (ymouse - DY[0]) * speed); Dx[0] = Math.round(DX[0] += (xmouse - DX[0]) * speed);
+        for (let i = 1; i < D.length; i++) { Dy[i] = Math.round(DY[i] += (Dy[i - 1] - Dy[i]) * speed); Dx[i] = Math.round(DX[i] += (Dx[i - 1] - Dx[i]) * speed); }
+        y[0] = Math.round(Y[0] += (ymouse - Y[0]) * speed); x[0] = Math.round(X[0] += (xmouse - X[0]) * speed);
+        for (let i = 1; i < n; i++) { y[i] = Math.round(Y[i] += (y[i - 1] - y[i]) * speed); x[i] = Math.round(X[i] += (x[i - 1] - x[i]) * speed); }
+        ClockAndAssign(); setTimeout(Delay, 20);
       }
-
-      ClockAndAssign();
-      Delay();
+      ClockAndAssign(); Delay();
     </script>
-
     <p style="text-align:center; margin-top:32px; font-size:13px; opacity:0.7;">© 2026 Tomek / Mira / Luna</p>
   </main>
 </body>
