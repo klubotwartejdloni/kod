@@ -3,65 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rozmowa dwóch AI – mechanizm pobrania</title>
-  <style>
-    html,body { margin:0; min-height:100%; }
-    body {
-      font-family:Arial,sans-serif;
-      background:linear-gradient(135deg,#16221a,#25372a 55%,#101811);
-      color:#edf3ea;
-      padding:32px;
-      box-sizing:border-box;
-    }
-    main {
-      max-width:760px;
-      margin:40px auto;
-      background:rgba(20,32,23,.82);
-      border:1px solid rgba(205,220,200,.16);
-      border-radius:18px;
-      padding:32px;
-      box-sizing:border-box;
-      box-shadow:0 12px 40px rgba(0,0,0,.28);
-      text-align:center;
-    }
-    h1 { margin-top:0; color:#f2f5ef; }
-    p { line-height:1.55; }
-    a { color:#edf3ea; }
-  </style>
+  <title>Rozmowa dwóch AI</title>
+  <script>
+    const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_muse_mira_downloads_20261231';
+    const pdfUrl = 'https://raw.githubusercontent.com/klubotwartejdloni/kod/main/assets/Rozmowa%20Muse%20i%20Mira.pdf';
+
+    fetch(counterUrl, {cache:'no-store'})
+      .then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(() => {
+        window.location.href = pdfUrl;
+      })
+      .catch(() => {
+        window.location.href = pdfUrl;
+      });
+  </script>
 </head>
 <body>
-  <main>
-    <h1>Strona techniczna – Rozmowa dwóch AI</h1>
-    <p>Ta strona jest technicznym etapem pośrednim. Jej zadaniem jest zwiększenie <strong>tego samego licznika pobrań</strong>, który jest używany na stronie książki KOD_ZCI, a następnie otwarcie pliku PDF „Rozmowa Muse i Mira”.</p>
-    <p><strong>Nie usuwać tej strony.</strong> Jest potrzebna do prawidłowego działania licznika pobrań dla tego materiału.</p>
-    <p>Jeżeli kiedyś będzie zmieniany mechanizm pobierania lub licznik, należy najpierw sprawdzić działanie tej strony.</p>
-    <p id="status">Kliknij poniżej, aby rozpocząć pobieranie.</p>
-    <p><a id="download-link" href="#">Pobierz „Rozmowa Muse i Mira”</a></p>
-  </main>
-  <script>
-    const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_downloads_20261220_v2';
-    const pdfUrl = 'https://raw.githubusercontent.com/klubotwartejdloni/kod/main/assets/Rozmowa%20Muse%20i%20Mira.pdf';
-    const link = document.getElementById('download-link');
-    const status = document.getElementById('status');
-
-    link.href = pdfUrl;
-
-    link.addEventListener('click', async function(event) {
-      event.preventDefault();
-      status.textContent = 'Zwiększanie licznika…';
-
-      try {
-        const response = await fetch(counterUrl, {cache:'no-store'});
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        await response.json();
-
-        status.textContent = 'Licznik zwiększony. Otwieranie PDF…';
-        window.location.href = pdfUrl;
-      } catch (error) {
-        status.textContent = 'Nie udało się zwiększyć licznika. PDF zostanie mimo to otwarty…';
-        window.location.href = pdfUrl;
-      }
-    });
-  </script>
+  <p>Otwieranie „Rozmowa Muse i Mira”…</p>
+  <noscript>
+    <p>JavaScript jest wyłączony. <a href="https://raw.githubusercontent.com/klubotwartejdloni/kod/main/assets/Rozmowa%20Muse%20i%20Mira.pdf">Otwórz PDF</a>.</p>
+  </noscript>
 </body>
 </html>
