@@ -39,82 +39,60 @@
     nav a:hover { background: rgba(82,108,85,.9); }
     h1 { margin-top: 0; color: #f2f5ef; }
 
-    /* Stary zegar analogowy podążający za kursorem */
+    /*
+      To jest celowo zrobione na wzór starego DHTML-owego zegara:
+      osobne cyfry tarczy, osobne elementy wskazówek, płynne przesuwanie
+      za kursorem i odświeżanie co kilkanaście milisekund.
+    */
     #stary-zegar {
       position: fixed;
       left: 0;
       top: 0;
-      width: 110px;
-      height: 110px;
+      width: 1px;
+      height: 1px;
       z-index: 1000;
       pointer-events: none;
-      transform: translate(-50%, -50%);
-      border: 3px solid #d8d8d8;
-      border-radius: 50%;
-      background: rgba(20,20,20,.94);
-      box-shadow: 0 0 8px rgba(255,255,255,.28), inset 0 0 8px rgba(255,255,255,.12);
+      font-family: "Courier New", monospace;
+      font-weight: bold;
     }
-    #stary-zegar .cyferblat {
-      position: absolute;
-      inset: 5px;
-      border: 1px solid #777;
-      border-radius: 50%;
-    }
-    #stary-zegar .cyferblat::before {
-      content: "12\A 9       3\A 6";
-      white-space: pre;
-      position: absolute;
-      inset: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    #stary-zegar .element {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 20px;
       text-align: center;
-      line-height: 32px;
-      color: #eee;
-      font: bold 13px/32px "Courier New", monospace;
+      line-height: 20px;
+      pointer-events: none;
+      user-select: none;
     }
-    #stary-zegar .wskazowka {
-      position: absolute;
-      left: 50%;
-      bottom: 50%;
-      width: 2px;
-      transform-origin: 50% 100%;
-      transform: translateX(-50%) rotate(0deg);
-      border-radius: 2px;
+
+    #stary-zegar .cyfra {
+      color: blue;
+      font-size: 15px;
     }
-    #stary-zegar .godziny {
-      height: 27px;
-      background: #fff;
-    }
+
+    #stary-zegar .godziny,
     #stary-zegar .minuty {
-      height: 37px;
-      background: #fff;
+      color: white;
+      font-size: 17px;
+      z-index: 3;
     }
+
     #stary-zegar .sekundy {
-      height: 43px;
-      width: 1px;
-      background: red;
+      color: red;
+      font-size: 16px;
+      z-index: 4;
     }
-    #stary-zegar .srodek {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 7px;
-      height: 7px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: red;
-      border: 1px solid #fff;
-    }
+
     #stary-zegar .data {
-      position: absolute;
-      left: 50%;
-      bottom: 19px;
-      transform: translateX(-50%);
       color: lightgreen;
-      font: bold 9px "Courier New", monospace;
-      white-space: nowrap;
+      font-size: 12px;
+      width: 160px;
+      z-index: 2;
     }
+
     .opis-zegara {
       text-align: center;
       margin: 55px auto 30px;
@@ -130,45 +108,110 @@
 
     <h1>Testy techniczne</h1>
 
-    <p class="opis-zegara">Stary zegar analogowy — wersja testowa podążająca za kursorem.</p>
+    <p class="opis-zegara">Stary zegar analogowy — wierna symulacja sposobu działania starego skryptu.</p>
 
     <div id="stary-zegar" aria-hidden="true">
-      <div class="cyferblat"></div>
-      <div class="wskazowka godziny"></div>
-      <div class="wskazowka minuty"></div>
-      <div class="wskazowka sekundy"></div>
-      <div class="srodek"></div>
-      <div class="data"></div>
+      <span class="element cyfra" id="c1">1</span>
+      <span class="element cyfra" id="c2">2</span>
+      <span class="element cyfra" id="c3">3</span>
+      <span class="element cyfra" id="c4">4</span>
+      <span class="element cyfra" id="c5">5</span>
+      <span class="element cyfra" id="c6">6</span>
+      <span class="element cyfra" id="c7">7</span>
+      <span class="element cyfra" id="c8">8</span>
+      <span class="element cyfra" id="c9">9</span>
+      <span class="element cyfra" id="c10">10</span>
+      <span class="element cyfra" id="c11">11</span>
+      <span class="element cyfra" id="c12">12</span>
+
+      <span class="element godziny" id="wH">H</span>
+      <span class="element minuty" id="wM">M</span>
+      <span class="element sekundy" id="wS">S</span>
+      <span class="element data" id="data"></span>
     </div>
 
     <script>
+      // Oryginalny skrypt miał:
+      // dCol='lightgreen'; fCol='Blue'; sCol='red';
+      // mCol='white'; hCol='white';
+      // Face='1 2 3 ... 12';
+      // ClockHeight/Width=40;
+      // ClockFromMouseX=100;
+      // oraz ruch wygładzany przez Mouse / Delay.
+      //
+      // Tutaj zachowujemy tę logikę, ale bez document.layers/document.all.
+
       const zegar = document.getElementById('stary-zegar');
+      const cyfry = Array.from({length: 12}, (_, i) =>
+        document.getElementById('c' + (i + 1))
+      );
+      const wH = document.getElementById('wH');
+      const wM = document.getElementById('wM');
+      const wS = document.getElementById('wS');
+      const data = document.getElementById('data');
 
-      function aktualizujStaryZegar() {
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let posX = mouseX + 100;
+      let posY = mouseY;
+
+      document.addEventListener('mousemove', function(evnt) {
+        mouseX = evnt.clientX + 100;
+        mouseY = evnt.clientY;
+      });
+
+      function ustaw(el, x, y) {
+        el.style.left = Math.round(x - 11) + 'px';
+        el.style.top = Math.round(y - 10) + 'px';
+      }
+
+      function ClockAndAssign() {
         const teraz = new Date();
-        const sekundy = teraz.getSeconds();
-        const minuty = teraz.getMinutes() + sekundy / 60;
-        const godziny = (teraz.getHours() % 12) + minuty / 60;
+        const sec = teraz.getSeconds() + teraz.getMilliseconds() / 1000;
+        const min = teraz.getMinutes() + sec / 60;
+        const hrs = (teraz.getHours() % 12) + min / 60;
 
-        zegar.querySelector('.godziny').style.transform =
-          'translateX(-50%) rotate(' + (godziny * 30) + 'deg)';
-        zegar.querySelector('.minuty').style.transform =
-          'translateX(-50%) rotate(' + (minuty * 6) + 'deg)';
-        zegar.querySelector('.sekundy').style.transform =
-          'translateX(-50%) rotate(' + (sekundy * 6) + 'deg)';
+        // Tarcza: dokładnie jak w starym pomyśle — 12 osobnych elementów.
+        const radiusX = 40;
+        const radiusY = 40;
+        for (let i = 0; i < 12; i++) {
+          const angle = ((i + 1) * 30 - 90) * Math.PI / 180;
+          ustaw(
+            cyfry[i],
+            posX + Math.cos(angle) * radiusX,
+            posY + Math.sin(angle) * radiusY
+          );
+        }
 
-        zegar.querySelector('.data').textContent =
-          teraz.toLocaleDateString('pl-PL');
+        // Stare wskazówki były również osobnymi elementami tekstowymi.
+        ustaw(wH,
+          posX + Math.sin(hrs * Math.PI / 6) * 25,
+          posY - Math.cos(hrs * Math.PI / 6) * 25
+        );
+        ustaw(wM,
+          posX + Math.sin(min * Math.PI / 30) * 32,
+          posY - Math.cos(min * Math.PI / 30) * 32
+        );
+        ustaw(wS,
+          posX + Math.sin(sec * Math.PI / 30) * 38,
+          posY - Math.cos(sec * Math.PI / 30) * 38
+        );
+
+        ustaw(data, posX, posY + 56);
+        data.textContent = teraz.toLocaleDateString('pl-PL');
+
+        // Odpowiednik starego Delay(): płynne dochodzenie do myszy.
+        posX += (mouseX - posX) / 5;
+        posY += (mouseY - posY) / 5;
       }
 
-      function przesunStaryZegar(e) {
-        zegar.style.left = e.clientX + 'px';
-        zegar.style.top = e.clientY + 'px';
+      function Delay() {
+        ClockAndAssign();
+        setTimeout(Delay, 20);
       }
 
-      aktualizujStaryZegar();
-      setInterval(aktualizujStaryZegar, 1000);
-      document.addEventListener('mousemove', przesunStaryZegar);
+      ClockAndAssign();
+      Delay();
     </script>
 
     <p style="text-align:center; margin-top:32px; font-size:13px; opacity:0.7;">© 2026 Tomek / Mira / Luna</p>
