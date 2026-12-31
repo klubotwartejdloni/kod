@@ -37,6 +37,13 @@
     }
     nav a:hover { background: rgba(82,108,85,.9); }
     h1 { margin-top: 0; color: #f2f5ef; }
+    #zegar {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: #f2f5ef;
+    }
     .tekst {
       text-align: justify;
       text-align-last: center;
@@ -70,6 +77,20 @@ dar. Jeśli zwrócisz się do źródła wszystkich rzeczy i
 pozwolisz mu działać poprzez siebie, przyciągniesz tę
 właśnie siłę, która stworzyła wszechświat. Pomyśl o ile
 więcej możesz osiągnąć korzystając z pomocy tej siły</div>
+    <div id="zegar" aria-label="Aktualny czas"></div>
+    <script>
+      function aktualizujZegar() {
+        const teraz = new Date();
+        document.getElementById('zegar').textContent =
+          teraz.toLocaleTimeString('pl-PL', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+      }
+      aktualizujZegar();
+      setInterval(aktualizujZegar, 1000);
+    </script>
     <p style="text-align:center; margin-top:32px; font-size:13px; opacity:0.7;">© 2026 Tomek / Mira / Luna</p>
   </main>
 </body>
