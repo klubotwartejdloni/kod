@@ -88,12 +88,19 @@ więcej możesz osiągnąć korzystając z pomocy tej siły</div>
     <script>
       function aktualizujZegar() {
         const teraz = new Date();
+        const data = teraz.toLocaleDateString('pl-PL', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        const godzina = teraz.toLocaleTimeString('pl-PL', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
         document.getElementById('zegar').textContent =
-          teraz.toLocaleTimeString('pl-PL', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
-          });
+          data.charAt(0).toUpperCase() + data.slice(1) + ' r. Godzina ' + godzina;
       }
       aktualizujZegar();
       setInterval(aktualizujZegar, 1000);
