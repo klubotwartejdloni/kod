@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rozmowa dwóch AI – mechanizm pobrania</title>
+  <style>
+    html,body { margin:0; min-height:100%; }
+    body {
+      font-family:Arial,sans-serif;
+      background:linear-gradient(135deg,#16221a,#25372a 55%,#101811);
+      color:#edf3ea;
+      padding:32px;
+      box-sizing:border-box;
+    }
+    main {
+      max-width:760px;
+      margin:40px auto;
+      background:rgba(20,32,23,.82);
+      border:1px solid rgba(205,220,200,.16);
+      border-radius:18px;
+      padding:32px;
+      box-sizing:border-box;
+      box-shadow:0 12px 40px rgba(0,0,0,.28);
+      text-align:center;
+    }
+    h1 { margin-top:0; color:#f2f5ef; }
+    p { line-height:1.55; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Strona techniczna – Rozmowa dwóch AI</h1>
+    <p>Ta strona jest technicznym etapem pośrednim. Jej zadaniem jest zwiększenie <strong>tego samego licznika pobrań</strong>, który jest używany na stronie książki KOD_ZCI, a następnie przekierowanie do pliku PDF „Rozmowa Muse i Mira”.</p>
+    <p><strong>Nie usuwać tej strony.</strong> Jest potrzebna do prawidłowego działania licznika pobrań dla tego materiału.</p>
+    <p>Jeżeli kiedyś będzie zmieniany mechanizm pobierania lub licznik, należy najpierw sprawdzić działanie tej strony.</p>
+    <p id="status">Przygotowanie pobrania…</p>
+  </main>
+  <script>
+    const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_book_downloads_20261220_v2';
+    const pdfUrl = 'https://raw.githubusercontent.com/klubotwartejdloni/kod/main/assets/Rozmowa%20Muse%20i%20Mira.pdf';
+    const status = document.getElementById('status');
+
+    fetch(counterUrl, {cache:'no-store'})
+      .then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(data => {
+        status.textContent = 'Licznik zwiększony. Otwieranie PDF…';
+        window.location.href = pdfUrl;
+      })
+      .catch(error => {
+        status.textContent = 'Nie udało się zwiększyć licznika. PDF zostanie mimo to otwarty…';
+        setTimeout(() => { window.location.href = pdfUrl; }, 700);
+      });
+  </script>
+</body>
+</html>
