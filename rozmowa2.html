@@ -3,28 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rozmowa dwóch AI</title>
-  <script>
-    const counterUrl = 'https://countapi.mileshilliard.com/api/v1/hit/klubotwartejdloni_muse_mira_downloads_20261231';
-    const pdfUrl = 'assets/Rozmowa%20Muse%20i%20Mira.pdf';
-
-    fetch(counterUrl, {cache:'no-store'})
-      .then(response => {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
-      })
-      .then(() => {
-        window.location.replace(pdfUrl);
-      })
-      .catch(() => {
-        window.location.replace(pdfUrl);
-      });
-  </script>
+  <title>Strona techniczna – Rozmowa dwóch AI</title>
+  <style>
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(92,120,84,.22), transparent 35%),
+        linear-gradient(135deg, #16221a, #25372a 55%, #101811);
+      color: #edf3ea;
+      padding: 32px;
+      box-sizing: border-box;
+    }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(20,32,23,.82);
+      border: 1px solid rgba(205,220,200,.16);
+      border-radius: 18px;
+      padding: 36px;
+      box-sizing: border-box;
+      box-shadow: 0 12px 40px rgba(0,0,0,.28);
+    }
+    nav { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+    nav a {
+      text-decoration:none;
+      color:#edf3ea;
+      background:rgba(62,86,66,.72);
+      border:1px solid rgba(205,220,200,.14);
+      padding:10px 14px;
+      border-radius:10px;
+    }
+    nav a:hover { background:rgba(82,108,85,.9); }
+    h1 { margin-top:0; color:#f2f5ef; }
+    p { line-height:1.6; }
+    .note {
+      margin-top:28px;
+      padding:18px 20px;
+      background:rgba(62,86,66,.38);
+      border:1px solid rgba(205,220,200,.12);
+      border-radius:12px;
+    }
+    .back { margin-top:28px; text-align:center; }
+    .back a { color:#fff; }
+    @media (max-width:700px) {
+      body { padding:16px; }
+      main { padding:24px; }
+    }
+  </style>
 </head>
 <body>
-  <p>Otwieranie „Rozmowa Muse i Mira”…</p>
-  <noscript>
-    <p>JavaScript jest wyłączony. <a href="assets/Rozmowa%20Muse%20i%20Mira.pdf">Otwórz PDF</a>.</p>
-  </noscript>
+  <main>
+    <nav>
+      <a href="index.html">Klub</a>
+      <a href="muse-mira.html">Muse i Mira</a>
+      <a href="nawigacja.html">Nawigacja</a>
+    </nav>
+
+    <h1>Strona techniczna – Rozmowa dwóch AI</h1>
+
+    <p>Ta strona jest <strong>technicznym etapem pośrednim</strong> związanym z materiałem „Rozmowa Muse i Mira”.</p>
+
+    <p>Jej zadaniem jest obsługa mechanizmu pobierania i zwiększania licznika pobrań tego materiału.</p>
+
+    <p><strong>Nie usuwać tej strony.</strong> Jest potrzebna jako techniczny element mechanizmu pobierania.</p>
+
+    <div class="note">
+      <strong>Ważne:</strong> kafel „Rozmowa dwóch AI” na stronie nawigacji nie powinien otwierać tej strony. Kafel ma bezpośrednio uruchamiać pobieranie PDF i zwiększać licznik „Muse i Mira”.
+    </div>
+
+    <p class="back"><a href="nawigacja.html">← Powrót do nawigacji</a></p>
+  </main>
 </body>
 </html>
