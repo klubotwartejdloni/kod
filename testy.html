@@ -17,7 +17,7 @@ h1{margin-top:0;color:#f2f5ef}
 <nav><a href="nawigacja.html">Nawigacja</a></nav>
 <h1>Testy techniczne</h1>
 <script>
-dCol='white';fCol='white';sCol='white';mCol='white';hCol='white';ClockHeight=40;ClockWidth=40;ClockFromMouseY=0;ClockFromMouseX=100;
+dCol='lightgreen';fCol='Blue';sCol='red';mCol='white';hCol='white';ClockHeight=40;ClockWidth=40;ClockFromMouseY=0;ClockFromMouseX=100;
 d=new Array("Niedziela","Poniedzialek","Wtorek","Środa","Czwartek","Piątek","Sobota");
 m=new Array("Styczen","Luty","Marzec","Kwiecien","Maj","Czerwiec","Lipiec","Sierpien","Wrzesien","Pazdziernik","Listopad","Grudzien");
 date=new Date();day=date.getDate();year=date.getYear();if(year<2000)year=year+1900;
@@ -68,9 +68,9 @@ currStep-=step;
 }
 function Delay(){
 scrll=(ns)?window.pageYOffset:0;Dy[0]=Math.round(DY[0]+=((ymouse)-DY[0])*speed);Dx[0]=Math.round(DX[0]+=((xmouse)-DX[0])*speed);
-for(i=1;i<D.length;i++){Dy[i]=Math.round(DY[i]+=(Dy[i-1]-DY[i])*speed);Dx[i]=Math.round(DX[i]+=(Dx[i-1]-DX[i])*speed)}
+for(i=1;i<D.length;i++){Dy[i]=Math.round(DY[i]+=(Dy[i-1]-Dy[i])*speed);Dx[i]=Math.round(DX[i]+=(Dx[i-1]-Dx[i])*speed)}
 y[0]=Math.round(Y[0]+=((ymouse)-Y[0])*speed);x[0]=Math.round(X[0]+=((xmouse)-X[0])*speed);
-for(i=1;i<n;i++){y[i]=Math.round(Y[i]+=(y[i-1]-Y[i])*speed);x[i]=Math.round(X[i]+=(x[i-1]-X[i])*speed)}
+for(i=1;i<n;i++){y[i]=Math.round(Y[i]+=(y[i-1]-y[i])*speed);x[i]=Math.round(X[i]+=(x[i-1]-x[i])*speed)}
 ClockAndAssign();setTimeout('Delay()',20);
 }
 if(ns||ie)window.onload=Delay;
